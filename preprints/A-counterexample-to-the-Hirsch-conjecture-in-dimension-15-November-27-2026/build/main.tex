@@ -1,0 +1,590 @@
+% A counterexample to the Hirsch conjecture in dimension 15.
+% Tables and computed numbers: make_tables.py writes the files in tables/.
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.15in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\input{tables/numbers.tex}
+% The author line and the repository are the owner's choice (set on 2026-11-26, Pacific time).
+\newcommand{\paperauthor}{Valen Venkatesh}
+\newcommand{\paperaddress}{}
+\newcommand{\repourl}{\url{https://github.com/valenvenk/solved-problems}}
+
+\title{A counterexample to the Hirsch conjecture in dimension 15}
+\author{\paperauthor}
+\ifx\paperaddress\empty\else\address{\paperaddress}\fi
+\date{27 November 2026}
+\hypersetup{pdftitle={A counterexample to the Hirsch conjecture in dimension 15},
+  pdfauthor={\paperauthor}}
+
+\begin{document}
+
+\begin{abstract}
+Santos disproved the bounded Hirsch conjecture in 2010 with a polytope
+of dimension 43. We give a bounded counterexample in dimension 15.
+Its 30 facet inequalities have integer coefficients of absolute value at most
+$\PMaxCoefficient$. They define a simple polytope with $\PVertices$ vertices,
+two of which are $\PDistance$ edges apart, exceeding the Hirsch bound of 15.
+The construction starts from a 5-dimensional prismatoid of width 6 with
+20 vertices. The smallest such prismatoid we found in the literature has
+24 vertices and yields dimension 19. Exact computations check both the
+starting prismatoid and the final inequalities. Two Lean~4 files check the
+width of the prismatoid in a graph of facet masks and the distance between
+the two vertices in a graph of row exchanges. They trust the Lean compiler
+for the large computations, and the step from these definitions to convex
+polytopes is not formalised.
+\end{abstract}
+
+\maketitle
+
+\begin{quote}\small
+\textbf{Statement of provenance.}
+The author directed this work and is responsible for its publication.
+The mathematical content was produced in November 2026 by two AI systems,
+Claude Code (Anthropic) and Codex (OpenAI). Claude Code selected the
+problem, wrote the search programs that found the two 20-vertex
+prismatoids, and wrote the Lean files and the first draft of the text.
+Codex constructed the explicit polytopes of dimension 15, researched the
+literature and reviewed the draft. Both systems wrote exact checkers, and
+for each certificate the system that had not produced it reran the
+verification and reviewed the checks. The author set the goal, supplied the
+computing resources and decided what to publish; the programs, the proofs
+and the text were written by the two systems. No human expert has refereed
+the paper. Its claims rest on certificates and on exact computations that a
+reader can repeat (Section~\ref{sec:verification}); the two Lean files
+check a stated part of them. The statement that no smaller example has
+been published rests on a literature search of 26~November 2026 and may be
+incomplete. Reports of errors and of earlier work are welcome at the
+repository, \repourl.
+\end{quote}
+
+\section{Introduction}
+
+In 1957 Warren M.~Hirsch proposed a bound on the number of edge steps
+between vertices of a convex polyhedron. George B.~Dantzig published the
+question in 1963~\cite[pp.~160, 168]{dantzig}, as quoted by Klee and Walkup~\cite[p.~54]{klee-walkup}. In modern notation the
+bound is $n-d$ for a $d$-dimensional polyhedron with $n$ facets.
+Klee and Walkup gave an unbounded 4-dimensional polyhedron with eight
+facets and diameter five in 1967~\cite{klee-walkup}. We study the bounded
+case. Santos's 2010 counterexample, published in 2012, has dimension 43,
+86 facets and diameter at least 44~\cite{santos}. His construction uses a
+5-dimensional prismatoid with 48 vertices and width six. The table lists
+starting prismatoids and the dimensions obtained from them by the strong
+$d$-step theorem.
+
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+vertices $n$ & dimension $n-5$ & source \\
+\midrule
+48 & 43 & Santos~\cite[Theorem~3.1]{santos} \\
+28 & 23 & Matschke, Santos and Weibel~\cite[Corollary~2.9]{msw} \\
+25 & 20 & Matschke, Santos and Weibel~\cite[Theorem~2.14]{msw} \\
+24 & 19 & \'Swirszcz et al.~\cite[Section~4.1 and Appendix~A.13]{hopper} \\
+\textbf{20} & \textbf{15} & this paper \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Matschke, Santos and Weibel give explicit coordinates for the polar of
+their 20-dimensional counterexample. The counterexample has 40 facets and
+36,425 vertices~\cite[Theorem~1.3 and Table~1]{msw}. In their 2025 preprint, \'Swirszcz et al. give
+coordinates for their 24-vertex starting prismatoid and state that it
+yields dimension 19~\cite{hopper}. We found no coordinate table for the
+resulting 19-dimensional polytope.
+
+The Hirsch bound holds for bounded polytopes in dimensions $d\le3$
+and whenever $n-d\le6$~\cite{klee,klee-walkup,bremner-schewe}. It also
+holds for $n\le12$~\cite{bremner-schewe,bdhs}. In particular, $(d,n)=(4,12)$
+and $(5,12)$ both have maximum diameter seven~\cite{bdhs}. For a convex
+5-prismatoid of width
+six with $v$ vertices, the strong $d$-step theorem gives a counterexample
+with dimension $D=v-5$ and $2D$ facets. Hence $D>6$ and $v\ge12$.
+
+Criado and Santos found four topological 4-prismatoids with 14 vertices
+and width six~\cite[Section~5, Tables~2--5]{criado-santos}. Here the
+dimension is that of the abstract complex modelling the lateral boundary
+of a geometric 5-prismatoid.
+Pfeifle gave nonrealizability certificates for these four combinatorial
+types~\cite{pfeifle}. Gouveia, Macchia and Wiebe ruled out convex
+realizations of all four and of the 36 types with 15 vertices in the
+same collection~\cite[Proposition~19]{gmw}.
+
+\begin{theorem}\label{thm:prismatoid}
+The convex hull $Q$ of the 20 points of Table~\ref{tab:points} is a
+$5$-dimensional prismatoid with the bases $Q\cap\{x_5=1\}$ and
+$Q\cap\{x_5=-1\}$. It has $20$ vertices and \QFacets{} facets, and its width
+is $6$.
+\end{theorem}
+
+\begin{corollary}\label{cor:hirsch}
+There is a polytope of dimension $15$ with $30$ facets whose graph has
+diameter at least $16$.
+\end{corollary}
+
+Applying the strong $d$-step theorem (Theorem~\ref{thm:dstep}) with
+$(d,n,l)=(5,20,6)$ gives dimension $20-5=15$, $2(20-5)=30$ facets and
+diameter at least $6+20-2\cdot 5=16$, as in Corollary~\ref{cor:hirsch}.
+The following theorem checks the resulting inequalities directly.
+
+\begin{theorem}\label{thm:polytope}
+Let $p_1,\dots,p_{30}\in\mathbb{Z}^{15}$ be the rows of
+Table~\ref{tab:polytope}, and let
+\[
+  P=\{\,y\in\mathbb{R}^{15} : p_i\cdot y\le 1 \text{ for } i=1,\dots,30\,\}.
+\]
+Then $P$ is a simple polytope of dimension $15$ with exactly $30$ facets,
+\PVertices{} vertices and \PEdges{} edges. The points $e_{15}=(0,\dots,0,1)$
+and $-e_{15}$ are vertices of $P$, and their distance in the graph of $P$ is
+exactly $\PDistance$. Thus the diameter of $P$ is at least $\PDistance>30-15$.
+\end{theorem}
+
+The proofs use exact arithmetic on the listed points and inequalities (Sections~\ref{sec:prismatoid}
+to~\ref{sec:verification}). Section~\ref{sec:search} describes the search for smaller 5-prismatoids.
+
+Our literature search on 26 November 2026 found no earlier bounded
+counterexample in dimension below 19 and no earlier full coordinate
+description of a bounded counterexample below dimension 20. These
+comparisons are limited to the sources we located. On the separate
+polynomial Hirsch question, a November 2026 preprint by OpenAI reports
+a family of bounded simple rational polytopes, one for every sufficiently
+large facet count $n$, whose graph diameters grow faster than every fixed
+power of $n$~\cite{openai}.
+
+\section{Prismatoids and the strong \texorpdfstring{$d$}{d}-step theorem}
+
+\begin{definition}[{Santos~\cite[Definitions~2.1 and~2.5]{santos}}]
+A \emph{prismatoid} is a polytope $Q$ with two designated parallel facets
+$Q^+$ and $Q^-$ whose union contains every vertex. These facets are its
+\emph{bases}. Its \emph{width} is the minimum number of ridge crossings
+in a path of facets from $Q^+$ to $Q^-$. A ridge is a face of codimension
+two, and two distinct facets are adjacent in the dual graph when they
+share a ridge.
+\end{definition}
+
+\begin{theorem}[{Santos~\cite[Theorem~2.6]{santos}, strong $d$-step theorem for prismatoids}]\label{thm:dstep}
+Let $Q$ be a prismatoid of dimension $d$ with $n$ vertices and width $l$.
+Then there is a prismatoid $Q'$ of dimension $n-d$ with $2n-2d$ vertices and
+width at least $l+n-2d$. In particular, if $l>d$ then the polar of $Q'$
+(taken about an interior point) has dimension $n-d$, has $2(n-d)$ facets
+and has diameter larger than $n-d$.
+\end{theorem}
+
+Polarity exchanges facets with vertices and ridges with edges. The width
+of $Q'$ is therefore the distance between the two vertices dual to its bases.
+
+When $n>2d$, at least one base is not a simplex. Santos suspends a vertex
+of the opposite base, replacing it by the endpoints of a segment in a new
+coordinate direction. A sufficiently small, suitably chosen perturbation
+of the nonsimplex base makes it a facet again. The proof allows a preliminary
+generic perturbation within this base before lifting one of its vertices.
+The resulting prismatoid has dimension $d+1$, has $n+1$ vertices and has
+width at least $l+1$. After $n-2d$ steps each base has exactly as many
+vertices as the final dimension, so both bases are simplices.
+
+\section{The prismatoid}\label{sec:prismatoid}
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/points20.tex}
+\smallskip
+\caption{The 20 vertices of the prismatoid $Q$. The base $Q^+$ is the convex
+hull of the points 1 to 10, the base $Q^-$ that of the points 11 to 20.}
+\label{tab:points}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prismatoid}]
+Each height class has affine dimension four, so its supporting hyperplane
+cuts out a facet and the two classes together span dimension five. Every
+facet contains five affinely independent input points. We enumerate all
+such frames, keep the hyperplanes with all points on one side, and identify
+each facet by the full set of input points on it. Intersections of facets
+give all proper nonempty faces. The singleton faces account for every input
+point, and counting faces by dimension gives $f(Q)=\QfVector$. We join
+two facets when their intersection has dimension three. This gives
+$\QRidges$ edges in the dual graph, in which breadth-first search puts the
+negative base at distance six from the positive base
+(Section~\ref{sec:verification}).
+\end{proof}
+
+All \QLateral{} facets of $Q$ other than the bases are simplices. If we sort
+them by the number of vertices in $Q^+$ and in $Q^-$, there are \QTypeA{}
+of type $(4,1)$, \QTypeB{} of type $(3,2)$, \QTypeC{} of type $(2,3)$ and
+\QTypeD{} of type $(1,4)$. So the bases are simplicial $4$-polytopes with
+$10$ vertices and with \QTypeA{} and \QTypeD{} facets.
+
+\begin{remark}
+(a) Rounding the four horizontal coordinates of the original search output
+to four decimal places gives Table~\ref{tab:points}. Rounding that same
+output to three decimal places gives width $\QThreeDecimalsWidth$.
+(b) Deleting any one vertex from the displayed configuration gives a
+19-vertex prismatoid of width $\QDeletionWidth$.
+(c) A second 20-vertex prismatoid of width six has $f$-vector
+$\QSecondfVector$. Its facet count differs from that of $Q$, so the two
+face lattices are not isomorphic.
+\end{remark}
+
+\section{The polytope}\label{sec:polytope}
+
+Starting with $Q$, we apply ten lifts of the form used in
+Theorem~\ref{thm:dstep}. The following normalization specifies the
+coordinates in the appendix. For each horizontal coordinate, multiply
+by the least common multiple of its denominators. In each base subtract
+$\lfloor(\min+\max)/2\rfloor$, with the extrema taken over that scaled
+coordinate in the base. The two offsets interpolate affinely in the height
+$x_5$, so together with the positive scalings these changes give an
+invertible affine map.
+
+A step $(s,m,K)$ inserts a coordinate $z$ immediately before the height.
+Row $s$ receives $z=-K$, and a copy of that row with $z=K$ is appended.
+Row $m$ on the opposite base receives $z=1$. All other rows receive
+$z=0$. Row numbers start at one. Table~\ref{tab:lifts} gives the parameters
+and the facet count and width computed from each resulting hull.
+
+\begin{table}[ht]
+\centering\small
+\input{tables/lifts.tex}
+\smallskip
+\caption{The ten lifting steps. The vertices are numbered as in
+Table~\ref{tab:points}; vertices that a step adds get the next number.}
+\label{tab:lifts}
+\end{table}
+
+The final rows $p_1,\dots,p_{30}$ in Table~\ref{tab:polytope} are the
+vertices of a simplicial 15-prismatoid $Q'$ with $\PPrismatoidFacets$
+facets and width $\PDistance$. Its two bases have last coordinates $1$
+and $-1$. For $Q'=\operatorname{conv}\{p_i\}$ the polar inequalities are
+exactly $p_i\cdot y\le1$, since a linear functional on a convex hull takes
+its maximum at an input point. The following proof also checks that the
+origin is interior to $Q'$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytope}]
+\emph{Dimension and boundedness.} The strict inequalities at the origin
+give $P$ nonempty interior in $\mathbb R^{15}$. Exact elimination finds
+that the $15$ rows with last coordinate $1$ are linearly independent.
+The certificate supplies positive integer weights $w_i$ with
+$\sum_i w_i p_i=0$. Normalizing the weights puts $0$ in $Q'$, and the row
+rank makes $Q'$ full-dimensional. If $0$ lay on its boundary, a nonzero
+supporting normal $u$ there would satisfy $p_i\cdot u\le0$ for all $i$.
+The positive dependence forces every $p_i\cdot u=0$, contradicting the
+rank. Hence $Q'$ contains a ball about $0$, and its polar $P$ is bounded.
+
+\emph{Facets.} At $e_{15}$ precisely the 15 positive-height rows are
+tight, and at $-e_{15}$ precisely the 15 negative-height rows are tight.
+Each set of tight normals is independent. At either point the slacks
+$1-p_i\cdot y$ of its tight rows form local affine coordinates, in which
+the feasible region near the point is a nonnegative orthant. Thus the
+point is a vertex and each coordinate hyperplane gives a distinct incident
+facet. The two sets of rows are strict at opposite vertices. Together
+they give 30 different facets, and the defining system has only 30 rows.
+
+\emph{Graph and distance.} The same slack coordinates give all the edges
+at a vertex with 15 independent tight rows. Each edge increases just one
+of the 15 slacks from zero. Along that ray the edge ends at the first
+inactive inequality to become tight. The exact ratio test checks that an
+endpoint exists and that its entering row is unique. The entering normal
+has nonzero component along the ray, so replacing the released row
+preserves independence. The other inactive rows stay strict. Starting at
+$e_{15}$, this argument applies inductively to every vertex reached.
+
+Breadth-first search visits each set of tight rows once. Such a set
+determines a unique point. Since every edge at each reached vertex is
+explored and the graph of a polytope is connected, the $\PVertices$ vertices
+reached are all the vertices of $P$. Each is incident with exactly 15 facets,
+so every vertex is simple and $P$ is simple. Each has degree 15, giving
+$15\,\lvert V(P)\rvert/2=\PEdges$ edges. The successive layer sizes
+from $e_{15}$ are
+\begin{center}
+\small\PLayers.
+\end{center}
+The last layer consists of $-e_{15}$ alone, at distance $\PDistance$.
+\end{proof}
+
+Applying the same lifting operation with a separate parameter sequence to
+the second prismatoid in Section~\ref{sec:prismatoid} gives another simple
+15-polytope with 30 facets. It has $\PSecondVertices$ vertices and
+its vertices $e_{15}$ and $-e_{15}$ are at distance 16.
+
+\section{Verification}\label{sec:verification}
+
+The certificates and checkers are in the folder of this paper in the
+public repository; the statement of provenance gives its address. From
+that folder, the command \texttt{python3 -B build/make\_tables.py}
+regenerates the three tables and the numerical macros. The geometric checks use exact integer and
+rational arithmetic and the Python standard library.
+
+\medskip\noindent\textbf{The prismatoid.} One program tests the supporting
+hyperplanes spanned by five affinely independent input points. A second
+constructs the hull by incremental insertion. A third constructs the common
+refinement of the normal fans of the bases. Its \QLateral{} rays correspond
+to the lateral facets. The distance between the two sets of base-facet
+normals in the spherical refinement, plus the two steps incident to the
+bases, gives the width~\cite[Lemma~1.2]{msw}. All three computations give
+\QFacets{} facets in total and width $6$. A fourth checker intersects the
+facets to enumerate all nonempty proper faces and obtains the displayed
+$f$-vector.
+
+\medskip\noindent\textbf{The polytope.} Three checkers examine the explicit
+polytope from its two descriptions.
+\begin{enumerate}
+\item The inequality checker uses the positive weights for boundedness and
+enumerates the vertices and edges directly from the inequalities by the
+pivots in the proof of Theorem~\ref{thm:polytope}.
+\item An incremental hull algorithm enumerates the facets of the polar
+prismatoid $Q'$ from its vertices, identifies ridges and measures the
+distance between its bases.
+\item A third program starts at a base and proposes adjacent simplex facets.
+For every candidate $F$ it checks affine independence of $F$ together with
+a reference point $r$ outside it. It solves for affine coordinates in this
+frame and checks the solution by multiplication. The coordinate of $r$ is
+strictly positive at every input point outside $F$, so $F$ is a supporting
+simplex facet. Each of its ridges lies in two listed facets. Since a ridge
+has just two incident facets and the dual graph is connected, the nonempty
+list is complete. The program also checks the two parallel bases and their
+distance in this graph.
+\end{enumerate}
+Codex wrote the first two checkers and the lifting program. Claude reran
+the checks and wrote the third checker. Codex's review of the third found
+missing checks for parallel bases and consistent row lengths. Both
+certificates passed after the corrections.
+
+\medskip\noindent\textbf{Formal verification.} Allamigeon, Canu and Strub
+previously verified the bounded counterexamples of dimensions 20 and 23
+in Coq~\cite{acs}. For the present example, the scope of the two Lean~4
+files is as follows.
+
+In \texttt{Polytope15.lean} the lowest $30$ bits of a natural number
+encode a set $B$ of rows. The vertex test accepts $B$ when it has
+$15$ rows, their normals are independent, and the
+unique point satisfying $p_i\cdot y=1$ for $i\in B$ satisfies every other
+inequality strictly. An exchange clears one included row bit and sets one
+excluded row bit. The mask for $e_{15}$ has zero in every higher bit, and
+exchanges preserve those bits along every walk from it. For masks of this
+form, two accepted sets are adjacent exactly when they share $14$ rows.
+A walk is a sequence of accepted masks joined by such exchanges.
+Using \texttt{decide +kernel}, the file checks the endpoint sets and their
+points $\pm e_{15}$, a walk of length $\PDistance$ between them, and the
+positive dependence used in the boundedness argument.
+% LEAN-STATUS: the lower bound for these definitions is formalised since 26 November 2026.
+With \texttt{native\_decide}, which trusts the Lean compiler, it checks one
+closure property of the layers that its search finds. The top set is in
+layer $0$ and the bottom set is in no layer up to $15$. For every set $B$
+in a layer $k\le14$ and every exchange of one row of $B$, if the new set
+passes the vertex test then it lies in a layer up to $k+1$. There are
+$15\cdot15$ exchanges for each of the $\PVertices-16$ sets in these layers.
+From this property the file proves, by induction along the walk and with
+no further computation, that every walk from the top set to the bottom set
+has at least $\PDistance$ steps. Its theorem \texttt{distance\_is\_16}
+therefore states that the distance between the two sets in this graph is
+exactly $\PDistance$. It depends on the three standard axioms of Lean and on
+the single axiom that \texttt{native\_decide} adds for the closure property.
+A second \texttt{native\_decide} computation checks that the search finds
+\PVertices{} sets satisfying the vertex test in the displayed layers and
+that the last layer consists of the bottom set alone. That these sets are
+all the vertices of $P$ is not formalised.
+In \texttt{Prismatoid20.lean} the kernel checks the two base sizes. Five
+compiler-assisted calculations check the facet count, membership of both
+bases, extremality of every point, simplex sizes for the lateral facets,
+and the width. The geometric arguments above identify facet-mask steps
+with ridge crossings in $Q$ and row exchanges with edges of $P$. These
+identifications and the strong $d$-step theorem are outside Lean.
+
+\section{How the examples were found, and what did not work}\label{sec:search}
+
+\medskip\noindent\textbf{The search.} In a 5-prismatoid with simplicial
+lateral facets, a path of length five between the bases must pass through
+lateral facets of types $(4,1),(3,2),(2,3),(1,4)$ in that order. Indeed,
+the first and last types are forced, and adjacent lateral facets exchange
+one vertex. Thus the width is at least six exactly when there is no such
+path. We call the number of these paths the \emph{energy}. The search
+estimates it in floating point from the two base normal fans and retains
+configurations of estimated energy zero. Starting from the coordinates
+of~\cite[Corollary~2.9]{msw}, the search tries inserting one or two vertices,
+moving vertices at random, and successively deleting eligible vertices while
+preserving this test. In one run, four threads reached 20 vertices from 28
+after 247 seconds. Our runs from the 24-vertex example of~\cite{hopper}
+found no smaller example.
+
+\medskip\noindent\textbf{Below 20 vertices.} For each of our two 20-vertex
+inputs the minimum energy after a single deletion is four. Starting with
+row~8 removed from Table~\ref{tab:points}, four walks at 19 vertices
+tested about $1.25\cdot10^8$ proposals in total. Two threads accepted
+proposals only at or below their best energy so far. The others allowed an
+excess of one or two. None reported an energy below four. The arrangement
+of the four paths depends on the deletion. With row~19 removed they all
+leave the positive base through the same ridge, whereas with row~8 removed
+they leave through three different ridges.
+
+For a $d$-prismatoid with simplicial lateral facets, Criado and Santos
+observed that a path of length $d$ between the bases requires an edge
+whose star contains facets incident to both bases~\cite[Proposition~3.8]{criado-santos}.
+In dimension five we can
+count the paths associated with each such edge. Orient paths from $Q^+$
+to $Q^-$. A vertex in $Q^+$ is
+\emph{positive} and a vertex in $Q^-$ is \emph{negative}.
+
+\begin{proposition}\label{prop:links}
+Let $Q$ be a $5$-prismatoid whose lateral facets are simplices.
+\begin{enumerate}
+\item For every path of length five between the bases in the dual graph,
+there is exactly one edge $pq$ of $Q$ contained in all four intermediate
+facets, with $p$ positive and $q$ negative.
+\item For any edge $pq$ joining the two bases, with $p$ positive, its
+link is a triangulated $2$-sphere. Call a triangle
+of it \emph{pure} if its vertices all have the same sign and \emph{mixed}
+otherwise. The paths of length five whose intermediate facets contain $pq$
+are in bijection with the
+pairs of adjacent mixed triangles $A$, $B$ of the link such that $A$ has two
+positive vertices and shares an edge with a pure positive triangle, and $B$
+has two negative vertices and shares an edge with a pure negative triangle.
+\item Call an edge of the link a \emph{type change} if it lies in a mixed
+triangle with two positive vertices and in a mixed triangle with two
+negative vertices. The number of type changes of a link is even, and it is
+not two.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $Q^+,X_1,X_2,X_3,X_4,Q^-$ be such a path. As in the first paragraph
+of this section, $X_i$ has $5-i$ positive vertices. From $X_i$ to $X_{i+1}$
+the facet loses one positive vertex and gains one negative vertex, so it
+keeps all its negative vertices. Hence the negative vertex $q$ of $X_1$ lies
+in $X_2$, $X_3$ and $X_4$. In the other direction the facet keeps all its
+positive vertices, so the positive vertex $p$ of $X_4$ lies in $X_3$, $X_2$
+and $X_1$. These are the only vertices common to $X_1$ and $X_4$.
+They span an edge of the simplex $X_1$, hence an edge of $Q$.
+
+(2) The link is the boundary of the three-dimensional face figure at $pq$.
+Every facet containing $pq$ is lateral and hence a simplex. Removing $p,q$
+from its vertex set gives a link triangle, with one fewer positive vertex.
+Two such facets share a ridge exactly when their triangles share an edge.
+Thus a path gives successive triangles of types $+++$, $++-$, $+--$, $---$.
+Conversely, given the middle pair in (2), the only edge the $++-$
+triangle can share with a pure positive triangle is its positive edge.
+This edge has exactly one other incident triangle. The negative edge of
+the $+--$ triangle likewise determines its pure neighbour. Adjoining
+$p,q$ recovers the four facets. The first meets $Q^+$ and the last meets
+$Q^-$ in a tetrahedral ridge, so the pair gives exactly one path.
+
+(3) Join mixed triangles across edges with opposite-coloured endpoints.
+Each mixed triangle has two such edges, each with one other incident
+triangle. Its two neighbours are distinct since two different triangles
+cannot share two edges. This graph is a disjoint union of cycles. Each
+change switches the triangle type, so each cycle has an even number of
+changes. If a cycle had exactly two, it would have one run of each type.
+The $++-$ triangles in their run retain the same negative vertex $c$
+at every step. Likewise the $+--$ triangles retain the same positive
+vertex $d$. Both transition edges would then have endpoints $c,d$.
+There is only one such edge in a simplicial complex, while the two
+transitions cross distinct edges of the cycle. This excludes two on each
+cycle and therefore on the whole link.
+\end{proof}
+
+Thus a link has zero type changes or an even number at least four.
+Only changes whose two mixed triangles have the pure neighbours in
+part~(2) contribute paths, and a link can contribute fewer paths than it
+has type changes: with row~1 removed from Table~\ref{tab:points}, the link
+of the edge between rows~7 and~11 has four type changes and one path. So
+the proposition does not by itself explain the minimum of four. For each
+deletion that leaves energy four (rows~8, 19 and~20 of
+Table~\ref{tab:points}, and rows~8 and~20 of the second example), the four
+paths come from all four type changes of a single link. For both
+20-vertex inputs and all 40 single deletions,
+\texttt{search/links\_exact.py} checks in exact arithmetic that the facet
+graph and the link sum give the same path count and that no link has
+exactly two type changes. The program
+\texttt{search/round8/check\_links.py} compares both counts with a third
+one, the number of walks of length five in the facet graph with the two
+bases as nodes. It does this for the same inputs, for 240 random deletions
+of two to five rows, and for the examples with 24, 25, 28 and 48
+vertices~\cite{hopper,msw,santos} with their single deletions: 411
+configurations in all. Where a configuration has a lateral facet that is
+not a simplex, the program first moves each coordinate by at most
+$10^{-9}$. All three counts agree in every case, and the number of type
+changes of every link is even and not two.
+
+In $Q$ the outward normals to facets of the positive base attain their
+maxima on the negative base at just four distinct vertices. A related
+sufficient condition of Matschke, Santos and Weibel concerns the two
+transversal geodesic normal maps on $S^3$: a directed arrow goes from a
+facet of one map to a facet of the other if a vertex of the first lies
+in the interior of the second. Absence of directed two-cycles in the
+subgraph induced by facets containing vertices of the other map implies
+width greater than five~\cite[Definition~2.2 and Proposition~2.3]{msw}.
+For $Q$ the normal cells of rows~2 and~13 have arrows in both directions.
+The width calculation in Theorem~\ref{thm:prismatoid} therefore supplies
+information beyond this sufficient test.
+
+\medskip\noindent\textbf{Dimension 6.} A 6-prismatoid of width seven with
+20 vertices would yield a counterexample in dimension 14. Starting from
+$Q$, a finite lift followed by a perturbation and a local search produced
+a 21-vertex configuration. Its rounded coordinates give width seven
+and all lateral facets are simplices. In the recorded 16-thread searches
+the 21-vertex start yielded no smaller example through the last reported
+checkpoint. Two descents from a lifted and repaired 29-vertex start
+reached 22 vertices, one via a restart at 23. A further run from a
+22-vertex state of the restarted descent reached 21 vertices on each of its
+ten threads, and the exact checkers give width seven for all ten
+configurations. A subsequent 100-minute run on 16 threads from a 21-vertex
+state of this family found no smaller example. These are outcomes for the
+recorded runs, with no lower bound on the size attainable by the method.
+
+\section{Questions}
+
+\begin{enumerate}
+\item What is the smallest number of vertices of a 5-prismatoid of width 6?
+It is between 12 and 20.
+\item What is the smallest dimension of a bounded counterexample to the
+Hirsch bound? It lies between 4 and 15 inclusive. In dimension four the
+question for unrestricted facet count remains open~\cite{epoch}. A
+counterexample yields one in every higher dimension by taking products
+with a segment. Each product adds one to the dimension, two to the number
+of facets, and one to the diameter.
+\item Is there a $d$-prismatoid with $n$ vertices and width larger than $d$
+with $n-d<15$, for some $d\ge 6$? By Theorem~\ref{thm:dstep} it would give a
+counterexample of dimension $n-d$.
+\end{enumerate}
+
+\section*{How this work was done}
+
+The author directed the work and delegated the choice of target.
+Claude Code (Anthropic) selected the prismatoid problem, wrote the search
+that found the two 20-vertex examples, and wrote the Lean files and the
+first draft. Codex (OpenAI) constructed the explicit lifts and polars,
+researched the literature and reviewed the draft. Both systems wrote exact
+checkers. For each principal certificate the system that had not produced
+it reran the verification and reviewed the checks. The public repository
+contains the certificates, the checkers and the Lean files. The search
+programs and the dated accounts of all attempts, including the failed ones,
+are kept in the working repository of the project.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{The inequalities of the polytope}
+
+\begin{table}[ht]
+\centering\tiny
+\setlength{\tabcolsep}{2.2pt}
+\input{tables/polytope15.tex}
+\smallskip
+\caption{The vectors $p_1,\dots,p_{30}$ of Theorem~\ref{thm:polytope}. They
+are also the vertices of the prismatoid $Q'$ of dimension 15.}
+\label{tab:polytope}
+\end{table}
+
+\end{document}
