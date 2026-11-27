@@ -1,0 +1,16 @@
+name = "open_math_problems"
+version = "0.1.0"
+defaultTargets = ["OpenMath"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+# The files of this library do not use the module system (no `module` header).
+# Every definition then keeps its body visible to the kernel, which the
+# kernel-evaluated certificates need. `allowNonModules` turns off Lake's
+# warning about this.
+[[lean_lib]]
+name = "OpenMath"
+allowNonModules = true

@@ -28,6 +28,7 @@
   pdfauthor={\paperauthor}}
 
 \begin{document}
+\raggedbottom
 
 \begin{abstract}
 Santos disproved the bounded Hirsch conjecture in 2010 with a polytope
@@ -38,34 +39,37 @@ two of which are $\PDistance$ edges apart, exceeding the Hirsch bound of 15.
 The construction starts from a 5-dimensional prismatoid of width 6 with
 20 vertices. The smallest such prismatoid we found in the literature has
 24 vertices and yields dimension 19. Exact computations check both the
-starting prismatoid and the final inequalities. Two Lean~4 files check the
-width of the prismatoid in a graph of facet masks and the distance between
-the two vertices in a graph of row exchanges. They trust the Lean compiler
-for the large computations, and the step from these definitions to convex
-polytopes is not formalised.
+starting prismatoid and the final inequalities. For the real set defined
+by the 30 inequalities, Lean~4 proves boundedness, full dimension and
+irredundancy. It counts $\PVertices$ extreme points, each on exactly 15
+of the hyperplanes, and proves that the edge distance between the two
+specified vertices is exactly $\PDistance$. The proof trusts the Lean
+compiler for one integer computation. The identification of the 30 inequalities with
+the facets uses standard polytope theory outside Lean.
+For the prismatoid, a Lean file checks the width
+in a graph of facet masks. The step from that graph to the prismatoid and
+the strong $d$-step theorem are not formalised.
 \end{abstract}
 
 \maketitle
 
 \begin{quote}\small
 \textbf{Statement of provenance.}
-The author directed this work and is responsible for its publication.
-The mathematical content was produced in November 2026 by two AI systems,
-Claude Code (Anthropic) and Codex (OpenAI). Claude Code selected the
-problem, wrote the search programs that found the two 20-vertex
-prismatoids, and wrote the Lean files and the first draft of the text.
-Codex constructed the explicit polytopes of dimension 15, researched the
-literature and reviewed the draft. Both systems wrote exact checkers, and
-for each certificate the system that had not produced it reran the
-verification and reviewed the checks. The author set the goal, supplied the
-computing resources and decided what to publish; the programs, the proofs
-and the text were written by the two systems. No human expert has refereed
-the paper. Its claims rest on certificates and on exact computations that a
-reader can repeat (Section~\ref{sec:verification}); the two Lean files
-check a stated part of them. The statement that no smaller example has
-been published rests on a literature search of 26~November 2026 and may be
-incomplete. Reports of errors and of earlier work are welcome at the
-repository, \repourl.
+The author directed this work, provided the machine for the long searches
+and chose to publish the paper and its verification files. In November 2026
+Claude Code (Anthropic) selected the problem, wrote the search program
+that found the two 20-vertex prismatoids, and wrote the two plain Lean
+files and the first draft. Codex (OpenAI) constructed the explicit
+15-dimensional polytopes, wrote the geometric Lean proof for the first,
+researched the literature and reviewed the draft. Both systems wrote exact
+checkers. Codex checked the starting prismatoids. Claude reran the checks
+on both explicit polytopes and compiled and reviewed the geometric Lean
+proof. The project records no external referee report. The geometric
+proof trusts the compiler for one table check. The Lean proof for the
+starting prismatoid covers the facet-mask computation. Readers can repeat
+the checks in Section~\ref{sec:verification}. The literature search of 26~November 2026
+found no earlier bounded counterexample below dimension 19. Reports of
+errors or earlier work can be made at \repourl.
 \end{quote}
 
 \section{Introduction}
@@ -320,10 +324,11 @@ its vertices $e_{15}$ and $-e_{15}$ are at distance 16.
 \section{Verification}\label{sec:verification}
 
 The certificates and checkers are in the folder of this paper in the
-public repository; the statement of provenance gives its address. From
+public repository named on the first page. From
 that folder, the command \texttt{python3 -B build/make\_tables.py}
-regenerates the three tables and the numerical macros. The geometric checks use exact integer and
-rational arithmetic and the Python standard library.
+regenerates the three certificate tables and the numerical macros. The
+geometric checks use exact integer and rational arithmetic and the Python
+standard library.
 
 \medskip\noindent\textbf{The prismatoid.} One program tests the supporting
 hyperplanes spanned by five affinely independent input points. A second
@@ -362,44 +367,62 @@ certificates passed after the corrections.
 
 \medskip\noindent\textbf{Formal verification.} Allamigeon, Canu and Strub
 previously verified the bounded counterexamples of dimensions 20 and 23
-in Coq~\cite{acs}. For the present example, the scope of the two Lean~4
-files is as follows.
+in Coq~\cite{acs}. Three Lean~4 files treat the specific examples. The
+geometric proof also uses the general module \texttt{VertexEdge.lean}.
 
-In \texttt{Polytope15.lean} the lowest $30$ bits of a natural number
-encode a set $B$ of rows. The vertex test accepts $B$ when it has
-$15$ rows, their normals are independent, and the
-unique point satisfying $p_i\cdot y=1$ for $i\in B$ satisfies every other
-inequality strictly. An exchange clears one included row bit and sets one
-excluded row bit. The mask for $e_{15}$ has zero in every higher bit, and
-exchanges preserve those bits along every walk from it. For masks of this
-form, two accepted sets are adjacent exactly when they share $14$ rows.
-A walk is a sequence of accepted masks joined by such exchanges.
-Using \texttt{decide +kernel}, the file checks the endpoint sets and their
-points $\pm e_{15}$, a walk of length $\PDistance$ between them, and the
-positive dependence used in the boundedness argument.
-% LEAN-STATUS: the lower bound for these definitions is formalised since 26 November 2026.
-With \texttt{native\_decide}, which trusts the Lean compiler, it checks one
-closure property of the layers that its search finds. The top set is in
-layer $0$ and the bottom set is in no layer up to $15$. For every set $B$
-in a layer $k\le14$ and every exchange of one row of $B$, if the new set
-passes the vertex test then it lies in a layer up to $k+1$. There are
-$15\cdot15$ exchanges for each of the $\PVertices-16$ sets in these layers.
-From this property the file proves, by induction along the walk and with
-no further computation, that every walk from the top set to the bottom set
-has at least $\PDistance$ steps. Its theorem \texttt{distance\_is\_16}
-therefore states that the distance between the two sets in this graph is
-exactly $\PDistance$. It depends on the three standard axioms of Lean and on
-the single axiom that \texttt{native\_decide} adds for the closure property.
-A second \texttt{native\_decide} computation checks that the search finds
-\PVertices{} sets satisfying the vertex test in the displayed layers and
-that the last layer consists of the bottom set alone. That these sets are
-all the vertices of $P$ is not formalised.
-In \texttt{Prismatoid20.lean} the kernel checks the two base sizes. Five
-compiler-assisted calculations check the facet count, membership of both
-bases, extremality of every point, simplex sizes for the lateral facets,
-and the width. The geometric arguments above identify facet-mask steps
-with ridge crossings in $Q$ and row exchanges with edges of $P$. These
-identifications and the strong $d$-step theorem are outside Lean.
+The file \texttt{Polytope15Geometry.lean} uses Mathlib and is about the
+set
+\[
+P=\{y\in\mathbb{R}^{15} : p_i\cdot y\le 1 \text{ for } i=1,\dots,30\}
+\]
+itself. A vertex is an extreme point of $P$, and two different points $u$
+and $v$ form an edge if the segment $[u,v]$ is an extreme subset of $P$.
+Both notions are those of Mathlib. A walk is a list of points in which
+every two consecutive points form an edge. The theorem
+\texttt{polytope15} states that $P$ is bounded, contains $0$ in its
+interior and has affine span $\mathbb{R}^{15}$. For each $i$ some point
+violates the $i$th inequality and satisfies the other $29$. The set $P$ has
+exactly \PVertices{} extreme points, each satisfying exactly $15$ of the
+inequalities with equality. The poles $e_{15}$ and $-e_{15}$ are extreme
+points. Every walk from one pole to the other has at least $\PDistance$
+edges, and a walk with exactly $\PDistance$ edges exists. The facets of a
+full-dimensional polytope correspond to the inequalities in an irredundant
+halfspace description. The count of $30$ facets uses this fact outside Lean.
+
+The general module starts with a nonempty finite list of points of a
+convex set in $\mathbb{R}^n$. At each listed point, $n$ linear
+inequalities valid on the whole set are tight. For each of these there is
+a listed neighbour that relaxes it and keeps the other $n-1$ tight. Then the
+listed points are extreme, the segments to the neighbours are edges, every
+edge at a listed point ends at one of its neighbours, and the convex set
+is the convex hull of the list. The kernel checks this part with the three
+standard axioms of Lean. For $P$ the list has \PVertices{} points.
+One compiler-assisted computation, \texttt{table\_ok}, checks each
+denominator is positive, tests the coordinates against all $30$ rows and
+recovers each record from its set of tight rows. It checks which rows
+each of the $15$ neighbours keeps and drops. Along each step the layer
+number can increase by at most one. The same computation checks the pole
+coordinates, their layers $0$ and $\PDistance$, and the successive
+neighbours on a specified walk of $\PDistance$ steps. The theorem
+depends on the three standard axioms and the one axiom that
+\texttt{native\_decide} adds for this table. The separate theorem
+\texttt{geometry\_facts} uses only the standard axioms for boundedness,
+extremality of the two poles, interiority of $0$ and the $30$ witnesses
+of irredundancy.
+% LEAN-STATUS: the statement about the set P is formalised since 27 November 2026.
+
+Two earlier files use plain Lean without Mathlib and their own finite
+definitions. The first is \texttt{Polytope15.lean}. It proves with another
+certificate that the two sets of $15$ tight rows are exactly $\PDistance$
+exchanges of one row apart (theorem \texttt{distance\_is\_16}). In
+\texttt{Prismatoid20.lean} the kernel checks the two base sizes, and five
+compiler-assisted calculations count the facet masks, find both bases
+among them, and show that the masks containing each input point have only
+that point in common. Each lateral mask contains five points. The
+breadth-first search returns distance six between the bases. The paper
+identifies these masks with facets and their steps with ridge crossings
+in $Q$. This identification, the construction of $P$ from $Q$ and
+Santos's strong $d$-step theorem are outside Lean.
 
 \section{How the examples were found, and what did not work}\label{sec:search}
 
@@ -559,16 +582,11 @@ counterexample of dimension $n-d$.
 
 \section*{How this work was done}
 
-The author directed the work and delegated the choice of target.
-Claude Code (Anthropic) selected the prismatoid problem, wrote the search
-that found the two 20-vertex examples, and wrote the Lean files and the
-first draft. Codex (OpenAI) constructed the explicit lifts and polars,
-researched the literature and reviewed the draft. Both systems wrote exact
-checkers. For each principal certificate the system that had not produced
-it reran the verification and reviewed the checks. The public repository
-contains the certificates, the checkers and the Lean files. The search
-programs and the dated accounts of all attempts, including the failed ones,
-are kept in the working repository of the project.
+The author delegated the choice of target. The first page identifies who
+carried out the searches, construction, formalisation and review. The
+public repository contains the certificates, checkers, Lean files and
+manuscript source. The working repository also keeps the search programs
+and dated accounts of successful and failed attempts.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

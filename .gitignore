@@ -7,3 +7,5 @@ build/*.out
 build/*.bbl
 build/*.blg
 build/main.pdf
+# Lean build files and downloaded libraries
+.lake/
