@@ -1,6 +1,8 @@
-# [A counterexample to the Hirsch conjecture in dimension 15](paper.pdf)
+# A counterexample to the Hirsch conjecture in dimension 15
 
 Valen Venkatesh · November 27, 2026 edition
+
+[Paper](paper.pdf) · [Certificates](certs/) · [Exact checkers](verify/) · [Lean files and their scope](lean/README.md)
 
 Santos disproved the bounded Hirsch conjecture in 2010 with a polytope of
 dimension 43. We give a bounded counterexample in dimension 15. Its 30 facet
@@ -25,23 +27,33 @@ already disproved. This is a smaller counterexample.
 
 ## Statement of provenance
 
-The author directed this work, provided the machine for the long searches
-and chose to publish the paper and its verification files. In November 2026
-Claude Code (Anthropic) selected the problem, wrote the search program that
-found the two 20-vertex prismatoids, and wrote the two plain Lean files and
-the first draft. Codex (OpenAI) constructed the explicit 15-dimensional
-polytopes, wrote the geometric Lean proof for the first, researched the
-literature and reviewed the draft. Both systems wrote exact checkers. Codex
-checked the starting prismatoids. Claude reran the checks on both explicit
-polytopes and compiled and reviewed the geometric Lean proof. The project
-records no external referee report. The geometric proof trusts the compiler
-for one table check. The Lean proof for the starting prismatoid covers the
-facet-mask computation. Readers can repeat the checks in the Verification
-section of the paper. The literature search of 26 November 2026 found no
-earlier bounded counterexample below dimension 19. Reports of errors or
-earlier work can be made in this repository’s issues.
+The [general statement of provenance](../../README.md#statement-of-provenance)
+applies to this result. The facts for this result are:
 
-The same statement is on the first page of the paper.
+- **Result.** A simple polytope of dimension 15 with 30 facets in which two
+  vertices are 16 edges apart. The Hirsch bound is 15.
+- **Produced.** 26 November 2026. On that date the starting prismatoid with
+  20 vertices was found and the polytope was constructed from it.
+- **Formally verified.** 27 November 2026, with Lean 4.36.0 and Mathlib
+  v4.36.0: the theorem `polytope15` about the polytope itself. The recorded
+  run was on an x86-64 machine, not on the DGX Spark. Two plain Lean files
+  of 26 November 2026 check finite parts: the distance 16 in a graph of row
+  exchanges, and the width 6 of the prismatoid in a graph of facet masks.
+  Their recorded runs were on aarch64. The section
+  [Lean formalization](#lean-formalization) says what Lean trusts and what
+  is outside Lean.
+- **First published.** GitHub repository at
+  <https://github.com/valenvenk/solved-problems> (commit
+  [`6ec8e14`](https://github.com/valenvenk/solved-problems/commit/6ec8e146f91ffd1e20c3948fb9ba75adede088bb),
+  27 November 2026, 00:00:33 PST): the paper, the certificates, the checkers
+  and the two plain Lean files. The Lean theorem about the polytope itself
+  followed (commit
+  [`fd043e3`](https://github.com/valenvenk/solved-problems/commit/fd043e302d1e8742900bd24dfad5c7e69a4d0007),
+  27 November 2026, 00:53:23 PST).
+- **arXiv.** Not on arXiv yet. This line will give the arXiv identifier.
+
+The first page of the [paper](paper.pdf) has a longer statement for this
+result. It says which system did which part.
 
 ## What is claimed, and the evidence
 
@@ -67,8 +79,8 @@ Files:
 
 Some comments in the programs name files of the working repository of the
 project (for example `AGENTS.md`, `STATEMENT.md`, `LOG.md`). Those files are
-not part of this repository. "The Spark" in a comment is the machine that ran
-the long searches.
+not part of this repository. "The Spark" in a comment is the NVIDIA DGX
+Spark that ran the long searches.
 
 ## Check it
 
@@ -109,23 +121,16 @@ python3 -B build/make_tables.py
 
 Lean 4.36.0. The folder [`lean/`](lean/) is a small Lake project with
 Mathlib, and it also holds two plain Lean files.
+[`lean/README.md`](lean/README.md) gives the statements of the main
+theorems, their axioms, the recorded compile times and what is not proved
+in Lean.
 
 **The polytope: 🟢, Lean proves the claim and trusts the compiler for one
-computed fact.** [`lean/Polytope15Geometry.lean`](lean/Polytope15Geometry.lean)
-is about the set P of all real points y with p_i . y <= 1 for the 30 rows.
-A vertex is an extreme point of P. Two distinct points form an edge when
-their segment is an extreme subset of P, in Mathlib's sense. The theorem `polytope15`
-states:
-
-- P is bounded, 0 is an interior point and the affine span of P is the whole space;
-- for each of the 30 inequalities, some point violates it and satisfies the
-  other 29;
-- P has exactly 49,056 extreme points, and each satisfies exactly 15 of the
-  inequalities with equality;
-- e_15 and -e_15 are extreme points, every walk along edges from one to the
-  other has at least 16 edges, and a walk with exactly 16 edges exists.
-
-The general lemmas are in
+computed fact.** The theorem `polytope15` in
+[`lean/Polytope15Geometry.lean`](lean/Polytope15Geometry.lean) is about the
+set P of all real points y with p_i . y <= 1 for the 30 rows. A vertex is
+an extreme point of P. Two distinct points form an edge when their segment
+is an extreme subset of P, in Mathlib's sense. The general lemmas are in
 [`lean/OpenMath/Polytope/VertexEdge.lean`](lean/OpenMath/Polytope/VertexEdge.lean);
 the kernel checks them with the three standard axioms. One `native_decide`
 checks integer facts about a table of the 49,056 points. Not in Lean: that
@@ -144,8 +149,7 @@ theorem used for the general construction is due to Santos and is outside Lean.
 
 [`lean/Polytope15.lean`](lean/Polytope15.lean) is an earlier, second check
 of the distance 16, in a graph of row exchanges and with another
-certificate. [`lean/README.md`](lean/README.md) describes the main theorems,
-their axioms and the recorded compile times.
+certificate.
 
 With Lean 4.36.0 and Lake available, start in this result folder.
 The cache command downloads the pinned dependencies on a fresh installation.
@@ -181,15 +185,19 @@ From this result folder, rebuild the PDF with pdfLaTeX and BibTeX.
 )
 ```
 
-## Citation
+## How to cite
 
 ```bibtex
-@misc{Venkatesh:Hirsch-dimension-15-November-27-2026,
+@misc{venkatesh2026hirsch15,
   author = {Venkatesh, Valen},
   title = {{A counterexample to the Hirsch conjecture in dimension 15}},
   year = {2026},
   month = nov,
   note = {Produced with the AI systems Claude Code (Anthropic) and Codex (OpenAI); see the statement of provenance on the first page},
-  howpublished = {\url{https://github.com/valenvenk/solved-problems/blob/main/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-15-November-27-2026/paper.pdf}}
+  howpublished = {\url{https://github.com/valenvenk/solved-problems/blob/main/results/hirsch-dimension-15/paper.pdf}}
 }
 ```
+
+To cite a fixed version, put the commit hash in the URL in place of `main`.
+Cite Santos's 2010 counterexample and the other earlier work separately. The
+paper lists them.

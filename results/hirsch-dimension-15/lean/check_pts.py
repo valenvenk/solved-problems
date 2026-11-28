@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the points in Prismatoid20.lean are certs/prismatoid20.txt.
 
-Run from problems/hirsch-prismatoid:  python3 lean/check_pts.py
+Run from the folder above this one:  python3 lean/check_pts.py
 Exit 0 only if the Lean list `pts` has the same 20 rows, in the same order,
 as the certificate with x1..x4 multiplied by 10^4 exactly and the height kept.
 Standard library only. Written by Claude in the Spark session, 2026-11-26.

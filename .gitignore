@@ -1,11 +1,11 @@
 __pycache__/
 *.pyc
 # LaTeX build files
-build/*.aux
-build/*.log
-build/*.out
-build/*.bbl
-build/*.blg
-build/main.pdf
+results/*/build/*.aux
+results/*/build/*.log
+results/*/build/*.out
+results/*/build/*.bbl
+results/*/build/*.blg
+results/*/build/main.pdf
 # Lean build files and downloaded libraries
 .lake/

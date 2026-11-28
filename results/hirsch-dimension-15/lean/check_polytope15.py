@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the data in Polytope15.lean are certs/codex_polytope15_facets.txt.
 
-Run from problems/hirsch-prismatoid:  python3 lean/check_polytope15.py
+Run from the folder above this one:  python3 lean/check_polytope15.py
 Exit 0 only if the Lean array `rows` has the same 30 rows, in the same order,
 as the certificate (each row a_1 .. a_15 with right-hand side 1), and the Lean
 list `weights` is the line `# weights` of the certificate.

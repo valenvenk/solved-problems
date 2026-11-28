@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "To cite one result, cite the paper in the folder of that result. The README.md of the folder gives a BibTeX entry. To cite the collection, use the data below."
+type: software
+title: "Solved problems"
+authors:
+  - family-names: Venkatesh
+    given-names: Valen
+repository-code: "https://github.com/valenvenk/solved-problems"
+url: "https://github.com/valenvenk/solved-problems"
+keywords:
+  - mathematics
+  - open problems
+  - counterexamples
+  - polytopes
+  - Hirsch conjecture
+  - Lean 4
+  - formal verification
+  - exact arithmetic
+  - reproducible research
+abstract: >-
+  Results on open mathematical problems. Each result has a paper, a
+  certificate, programs that check the certificate in exact arithmetic,
+  and Lean 4 files. The results were produced with AI systems. The project
+  records no external human referee report. Each result states its
+  provenance and the scope of its Lean proofs.
