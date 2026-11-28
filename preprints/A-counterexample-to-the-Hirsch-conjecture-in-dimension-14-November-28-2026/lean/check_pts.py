@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Check that the points in Prismatoid20.lean are certs/prismatoid20.txt.
+
+Run from the result folder:  python3 lean/check_pts.py
+For the literal format used in `pts`, compare the 20 matched five-integer
+rows with the first five fields of each certificate row, in order.
+Scale x1..x4 by 10^4 exactly and keep the height.
+Standard library only.
+"""
+import re
+import sys
+from fractions import Fraction
+
+cert = [line.split() for line in open("certs/prismatoid20.txt")
+        if line.split("#", 1)[0].strip()]
+src = open("lean/Prismatoid20.lean").read()
+block = src[src.index("def pts"):src.index("def hpts")]
+lean_rows = [[int(v) for v in row.split(",")]
+             for row in re.findall(r"\[(-?\d+(?:,\s*-?\d+){4})\]", block)]
+
+expected = []
+for row in cert:
+    xs = [Fraction(v) * 10**4 for v in row[:4]]
+    if any(x.denominator != 1 for x in xs):
+        sys.exit("FAIL: a coordinate has more than 4 decimals")
+    expected.append([int(x) for x in xs] + [int(row[4])])
+
+ok = len(cert) == 20 and lean_rows == expected
+print(("OK" if ok else "FAIL") + ": %d rows in the Lean file, %d in the certificate, identical: %s"
+      % (len(lean_rows), len(cert), lean_rows == expected))
+sys.exit(0 if ok else 1)

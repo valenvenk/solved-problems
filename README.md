@@ -11,36 +11,46 @@ human referee report. [How the results were produced](#how-the-results-were-prod
 ## Navigating the collection
 
 Each result has a folder in [`preprints/`](preprints/). The name of a folder
-is the title of the paper and the date of its first edition.
+is the title of the paper and its date.
 
 | Result | What is claimed | Evidence | Lean |
 | :--- | :--- | :--- | :---: |
-| [A counterexample to the Hirsch conjecture in dimension 15](preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-15-November-27-2026/) | A simple polytope of dimension 15 with 30 facets in which two vertices are 16 edges apart. The Hirsch bound is 15. | Three exact checkers for the polytope and four for the 20-vertex prismatoid it comes from | 🟢 for the polytope, 🟡 for the prismatoid |
+| [A counterexample to the Hirsch conjecture in dimension 14](preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026/) | A simple polytope of dimension 14 with 28 facets in which two vertices are 15 edges apart. The Hirsch bound is 14. The same paper has a polytope of dimension 15 with 30 facets in which two vertices are 16 edges apart. | Three checks of each pole distance, an all-pairs diameter computation for each polytope, and four width checks for each starting prismatoid | 🟢 for the two polytopes, 🟡 for the 20-vertex prismatoid, ⬜ for the 19-vertex prismatoid |
 
 **This is not a solution of the Hirsch conjecture.** Santos disproved the
 conjecture for bounded polytopes in 2010, in dimension 43. The result here
 is a smaller bounded counterexample. Among earlier
-bounded examples, the literature search of 26 November 2026 found a full
-coordinate table for the polar of a dimension-20 example. A 2025 paper
-gives a 24-vertex starting prismatoid implying dimension 19. The search
-found no lower dimension in either category.
+bounded examples, the literature searches of 26 and 28 November 2026 found
+a full coordinate table for the polar of a dimension-20 example. A 2025
+paper gives a 24-vertex starting prismatoid implying dimension 19. The
+searches found no lower dimension in either category.
 
-For the 15-dimensional polytope, Lean proves full dimension, irredundancy
-of the 30 inequalities and exact edge distance 16. The paper identifies
-the inequalities with facets. For the starting prismatoid, Lean computes
-distance 6 in a graph of facet masks. The paper identifies its steps with
-ridge crossings of the convex hull.
+The paper treats dimension 14 and dimension 15 together. It replaces the
+[edition of 27 November 2026](https://github.com/valenvenk/solved-problems/tree/fd043e302d1e8742900bd24dfad5c7e69a4d0007/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-15-November-27-2026),
+which treated dimension 15 alone. That archive also has a second
+construction in dimension 15 and an earlier Lean proof in a graph of row
+exchanges, which this paper leaves out.
+
+For each of the two polytopes, Lean proves full dimension, irredundancy of
+the inequalities and the exact edge distance between two vertices (15 in
+dimension 14, 16 in dimension 15). One computed fact in each proof trusts
+the Lean compiler. The paper identifies the inequalities with facets. For
+the 20-vertex prismatoid, Lean computes distance 6 in a graph of facet
+masks, and that computation trusts the Lean compiler too. The paper
+identifies its steps with ridge crossings of the convex hull. The 19-vertex
+prismatoid has no Lean file.
 
 A folder contains:
 
 | Path | Content |
 | :--- | :--- |
-| `README.md` | The claim, the statement of provenance, the commands, the citation |
+| `README.md` | The claim, publication history, link to the paper's statement of provenance, verification commands and citation |
 | `paper.pdf` | The paper |
 | `build/` | The LaTeX source of the paper and the script that makes its tables from the certificates |
 | `certs/` | The certificates |
 | `verify/` | The exact checkers (Python standard library) |
 | `lean/` | The Lean files, with what they prove and what they do not |
+| `search/`, `sources/` | Other programs that the paper names, and published examples that they read |
 
 ## How the results were produced
 
@@ -60,11 +70,8 @@ the long searches and chose what to publish. The project uses these rules.
 4. **Literature before any claim.** Before a result is called new, the best
    known result is looked up, and only sources that were opened and read are
    cited.
-5. **Dead ends are recorded.** The working repository records successful
-   and failed attempts.
 
-The first page of the paper gives the contributions of the two systems and
-the owner, and the scope of the verification.
+The first page of a paper has its statement of provenance.
 
 ## Verification
 

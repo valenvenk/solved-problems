@@ -1,0 +1,24 @@
+# A 5-prismatoid of width 6 with 19 vertices: the integer table of the paper (Table 1).
+# Each row: x1 x2 x3 x4 and the height x5. Rows 1 to 10 are the upper base, rows 11 to 19 the lower base.
+# Made from certs/spark_prismatoid19.txt (the output of the search) by search/lift/build.py, recipe spark19:
+# each horizontal coordinate is rounded to the nearest multiple of 1/3293 and multiplied by 3293, and one
+# integer vector is subtracted in each base. The table script of the paper (make_tables.py) compares this file with that rule.
+-156 1288 -605 -748 1
+407 1452 -108 -1278 1
+74 798 658 -163 1
+1898 1293 -3680 -579 1
+-1423 1937 4626 -542 1
+-1059 522 4423 -320 1
+-1415 -2203 846 1113 1
+671 1074 -1346 -142 1
+611 994 -2039 -539 1
+2112 1757 -3953 -653 1
+1002 1372 2057 -1475 -1
+2443 -1097 1923 -1732 -1
+-1859 -313 -735 1526 -1
+2792 -674 2264 -2166 -1
+-1485 -2135 -1436 1934 -1
+-902 -2261 -1591 1698 -1
+-2103 2499 450 690 -1
+-1301 -2765 -1440 2000 -1
+-139 -2650 -424 993 -1
