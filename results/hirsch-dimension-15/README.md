@@ -28,28 +28,26 @@ already disproved. This is a smaller counterexample.
 ## Statement of provenance
 
 The [general statement of provenance](../../README.md#statement-of-provenance)
-applies to this result. The facts for this result are:
+applies to this result. The facts for this result are below. Each date is
+the time of a commit to this repository.
 
 - **Result.** A simple polytope of dimension 15 with 30 facets in which two
   vertices are 16 edges apart. The Hirsch bound is 15.
-- **Produced.** 26 November 2026. On that date the starting prismatoid with
-  20 vertices was found and the polytope was constructed from it.
-- **Formally verified.** 27 November 2026, with Lean 4.36.0 and Mathlib
-  v4.36.0: the theorem `polytope15` about the polytope itself. The recorded
-  run was on an x86-64 machine, not on the DGX Spark. Two plain Lean files
-  of 26 November 2026 check finite parts: the distance 16 in a graph of row
-  exchanges, and the width 6 of the prismatoid in a graph of facet masks.
-  Their recorded runs were on aarch64. The section
-  [Lean formalization](#lean-formalization) says what Lean trusts and what
-  is outside Lean.
-- **First published.** GitHub repository at
+- **Produced and first published.** GitHub repository at
   <https://github.com/valenvenk/solved-problems> (commit
-  [`6ec8e14`](https://github.com/valenvenk/solved-problems/commit/6ec8e146f91ffd1e20c3948fb9ba75adede088bb),
-  27 November 2026, 00:00:33 PST): the paper, the certificates, the checkers
-  and the two plain Lean files. The Lean theorem about the polytope itself
-  followed (commit
+  [`6ec8e14`](https://github.com/valenvenk/solved-problems/commit/6ec8e146f91ffd1e20c3948fb9ba75adede088bb)),
+  27 November 2026, 00:00:33 PST. The commit has the paper, the
+  certificates, the checkers and the two plain Lean files.
+- **Formally verified.** Commit
   [`fd043e3`](https://github.com/valenvenk/solved-problems/commit/fd043e302d1e8742900bd24dfad5c7e69a4d0007),
-  27 November 2026, 00:53:23 PST).
+  27 November 2026, 00:53:23 PST. The commit has the theorem `polytope15`
+  about the polytope itself, for Lean 4.36.0 with Mathlib v4.36.0. This
+  theorem was compiled on an x86-64 cloud machine, not on the DGX Spark.
+  The two plain Lean files of the first commit were compiled on the DGX
+  Spark. They check finite parts: the distance 16 in a graph of row
+  exchanges, and the width 6 of the prismatoid in a graph of facet masks.
+  The section [Lean formalization](#lean-formalization) says what Lean
+  trusts and what is outside Lean.
 - **arXiv.** Not on arXiv yet. This line will give the arXiv identifier.
 
 The first page of the [paper](paper.pdf) has a longer statement for this

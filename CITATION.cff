@@ -7,6 +7,9 @@ authors:
     given-names: Valen
 repository-code: "https://github.com/valenvenk/solved-problems"
 url: "https://github.com/valenvenk/solved-problems"
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - mathematics
   - open problems

@@ -8,7 +8,7 @@ files.
 Valen Venkatesh directed the work. The project records no external human
 referee report.
 
-[Statement of provenance](#statement-of-provenance) · [Layout](#layout) · [Verification](#verification) · [How to cite](#how-to-cite)
+[Statement of provenance](#statement-of-provenance) · [Layout](#layout) · [Verification](#verification) · [License](#license) · [How to cite](#how-to-cite)
 
 ## Results
 
@@ -47,7 +47,7 @@ Valen Venkatesh directed this work, provided the compute, and chose to
 publish each paper and its verification files. All proof work and Lean code
 generation were conducted using an AI-assisted workflow designed by Valen.
 Proofs were done by both Claude Fable 5.2 and GPT-6.2 Astra, either in
-parallel or in series. Some subtasks were delegated to Qwen3.8-Flash-Next
+parallel or in series. Some subtasks may be delegated to Qwen3.8-Flash-Next
 running on an NVIDIA DGX Spark. The Lean proof assistant (version 4.36.0)
 checks the claims that each result page marks as proved in Lean. It does not
 check every claim. Each result page states what Lean proves, what Lean
@@ -56,12 +56,16 @@ Spark, except where a result page names another machine.
 
 Each result page adds the facts for that result: the result, when it was
 produced, when it was formally verified, and where and when it was first
-published.
+published. Each date is the time of the commit that put the item in this
+repository, in Pacific time. The work itself is earlier than its commit.
 
 ## Layout
 
 - `results/`: one folder per result.
 - `CITATION.cff`: the citation data for the repository.
+- `LICENSE`, `LICENSE-CC-BY-4.0`: the two licenses.
+- `preprints/`: a pointer for links to the former location of the Hirsch
+  result.
 
 A result folder contains:
 
@@ -83,6 +87,15 @@ different methods.
 
 If you find an error, or earlier work that a paper does not cite, please
 open an issue.
+
+## License
+
+- The programs and the Lean files are under the [MIT License](LICENSE).
+- The papers, their LaTeX sources, the certificates and the README texts
+  are under the [Creative Commons Attribution 4.0 International
+  License](LICENSE-CC-BY-4.0) (CC BY 4.0).
+- A `sources/` folder holds data from the publications that its files name.
+  The two licenses do not cover those files.
 
 ## How to cite
 
