@@ -1,0 +1,85 @@
+% made by make_tables.py: each command was run in the folder that holds certs/ and verify/
+\cmdhead{The prismatoid $Q$ (Table~\ref{tab:points19})}
+\cmd{python3 verify/verify\_prismatoid.py certs/prismatoid19.txt 19}
+\out{ACCEPT 19 vertices, 175 facets, width 6}
+\cmd{python3 verify/verify\_prismatoid\_b.py --summary certs/prismatoid19.txt 19}
+\out{ACCEPT 19 vertices, 175 facets, 455 ridges, width 6; facets at distance 0, 1, 2, ... from the upper base: 1 23 40 52 36 17 6}
+\cmd{python3 verify/verify\_prismatoid\_c.py certs/prismatoid19.txt 19}
+\out{ACCEPT 19 vertices (10+9), base facets 23+22, overlay 173 rays and 410 edges, fan distance 4, width 6}
+\cmd{python3 verify/spark\_check\_width.py certs/prismatoid19.txt 19}
+\out{PASS 19 vertices (10+9), f-vector [19, 147, 410, 455, 175], width 6}
+\cmdhead{The search output behind Table~\ref{tab:points19}, and the same output with five decimals}
+\cmd{python3 verify/verify\_prismatoid.py certs/spark\_prismatoid19.txt 19}
+\out{ACCEPT 19 vertices, 175 facets, width 6}
+\cmd{python3 verify/verify\_prismatoid.py certs/spark\_prismatoid19\_rounded.txt 19}
+\out{ACCEPT 19 vertices, 175 facets, width 6}
+\cmdhead{The prismatoid $Q_{20}$ (Table~\ref{tab:points20}), its search output, and the second prismatoid with 20 vertices}
+\cmd{python3 verify/verify\_prismatoid.py certs/prismatoid20.txt 20}
+\out{ACCEPT 20 vertices, 190 facets, width 6}
+\cmd{python3 verify/verify\_prismatoid\_b.py --summary certs/prismatoid20.txt 20}
+\out{ACCEPT 20 vertices, 190 facets, 495 ridges, width 6; facets at distance 0, 1, 2, ... from the upper base: 1 26 42 55 39 23 4}
+\cmd{python3 verify/verify\_prismatoid\_c.py certs/prismatoid20.txt 20}
+\out{ACCEPT 20 vertices (10+10), base facets 26+24, overlay 188 rays and 445 edges, fan distance 4, width 6}
+\cmd{python3 verify/spark\_check\_width.py certs/prismatoid20.txt 20}
+\out{PASS 20 vertices (10+10), f-vector [20, 159, 446, 495, 190], width 6}
+\cmd{python3 verify/verify\_prismatoid.py certs/prismatoid20\_raw.txt 20}
+\out{ACCEPT 20 vertices, 190 facets, width 6}
+\cmd{python3 verify/spark\_check\_width.py certs/spark\_prismatoid20\_flex28-a.txt 20}
+\out{PASS 20 vertices (10+10), f-vector [20, 161, 452, 501, 192], width 6}
+\cmdhead{The incidence patterns (Section~\ref{sec:patterns})}
+\cmd{python3 verify/check\_patterns.py}
+\out{19 rows: 4 + 4 cells, 16 arrows, Santos pattern, no two-cycle}
+\out{20 rows: 6 + 4 cells, 25 arrows, sole two-cycle (2, 13), three facet-pair witnesses}
+\cmdhead{The polytope $P$ (Table~\ref{tab:polytope}): its inequalities, then the prismatoid $Q'$}
+\cmd{python3 verify/check\_polar15.py --dimension 14 certs/polytope14\_facets.txt}
+\out{POLAR 27968 vertices, distance 15}
+\out{Active inequality exchanges (leave, enter), one-based: (1, 18) (2, 14) (3, 17) (4, 28) (5, 22) (6, 24) (8, 13) (7, 4) (9, 16) (10, 11) (4, 19) (23, 15) (25, 20) (27, 12) (21, 26)}
+\cmd{python3 verify/check\_diameter.py certs/polytope14\_facets.txt}
+\out{vertices 27968, each on exactly 14 of the hyperplanes; edges 195776}
+\out{pairs of different vertices: 391090528}
+\out{diameter 15, attained by 2 pairs}
+\out{walks from -e\_d increasing tight-row overlap with e\_d at each edge reach 1 14 104 446 1267 2448 3520 3808 0 vertices after 0, 1, 2, ... edges}
+\out{no walk of 14 edges joins e\_d and -e\_d}
+\out{PASS}
+\cmd{python3 verify/check\_pole\_walks.py --start minus certs/polytope14\_facets.txt}
+\out{from -e\_d: 1 14 104 446 1267 2448 3520 3808 0}
+\cmd{python3 verify/verify\_polytope15.py --dimension 14 certs/polytope14.txt}
+\out{ACCEPT dimension 14, 28 vertices, 27968 facets, width 15}
+\cmd{python3 verify/verify\_simplicial\_width.py certs/polytope14.txt 15}
+\out{ACCEPT dimension 14, 28 vertices, 27968 facets (all simplices), 195776 ridges, width 15}
+\cmdhead{The second polytope of dimension 14 (end of Section~\ref{sec:polytope})}
+\cmd{python3 verify/check\_polar15.py --dimension 14 certs/polytope14\_second\_facets.txt}
+\out{POLAR 27175 vertices, distance 15}
+\cmd{python3 verify/check\_diameter.py certs/polytope14\_second\_facets.txt}
+\out{diameter 15, attained by 1 pair}
+\out{no walk of 14 edges joins e\_d and -e\_d}
+\out{PASS}
+\cmd{python3 verify/verify\_polytope15.py --dimension 14 certs/polytope14\_second.txt}
+\out{ACCEPT dimension 14, 28 vertices, 27175 facets, width 15}
+\cmdhead{The polytope $P_{15}$ (Table~\ref{tab:polytope15})}
+\cmd{python3 verify/check\_polar15.py certs/polytope15\_facets.txt}
+\out{POLAR 49056 vertices, distance 16}
+\cmd{python3 verify/check\_diameter.py certs/polytope15\_facets.txt}
+\out{diameter 16, attained by 1 pair}
+\out{no walk of 15 edges joins e\_d and -e\_d}
+\out{PASS}
+\cmd{python3 verify/verify\_polytope15.py certs/polytope15.txt}
+\out{ACCEPT dimension 15, 30 vertices, 49056 facets, width 16}
+\cmd{python3 verify/verify\_simplicial\_width.py certs/polytope15.txt 16}
+\out{ACCEPT dimension 15, 30 vertices, 49056 facets (all simplices), 367920 ridges, width 16}
+\cmdhead{Proposition~\ref{prop:links}, and the example of dimension 6 (Section~\ref{sec:search})}
+\cmd{python3 search/links\_exact.py certs/prismatoid19.txt certs/prismatoid20.txt certs/spark\_prismatoid20\_flex28-a.txt}
+\out{  both counts agree in all 20 configurations; no link has exactly two type changes}
+\out{  both counts agree in all 21 configurations; no link has exactly two type changes}
+\out{  both counts agree in all 21 configurations; no link has exactly two type changes}
+\cmd{python3 search/check\_links.py}
+\out{the three counts agree in all 411 configurations; every link has zero or an even number of at least four type changes}
+\cmd{python3 verify/verify\_polytope15.py certs/prismatoid21\_dim6.txt --legacy --control-width 7}
+\out{CONTROL dimension 6, 21 vertices, 382 facets, width 7}
+\cmdhead{The data of the Lean files are the data of the certificates}
+\cmd{python3 lean/check\_pts.py}
+\out{OK: 20 rows in the Lean file, 20 in the certificate, identical: True}
+\cmd{python3 lean/check\_polytope15\_geometry.py}
+\out{OK: Polytope15Geometry.lean matches all 30 rows and 30 weights}
+\cmd{python3 lean/check\_polytope15\_geometry.py --dimension 14}
+\out{OK: Polytope14Geometry.lean matches all 28 rows and 28 weights}
