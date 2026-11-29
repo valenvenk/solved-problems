@@ -1,0 +1,25 @@
+Public reader verification
+
+Run from the distributed Lean directory with the pinned Mathlib cache already available.
+PINNED_PROJECT is the directory of a Lake project with the matching toolchain and manifest.
+Command: python3 verify-public.py --workers 18 --project "$PINNED_PROJECT"
+Lean 4.36.0. Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Hardware: NVIDIA GB10, 20 Arm64 cores (10 Cortex-X925 and 10 Cortex-A725), 121.7 GiB RAM.
+All 20 logical CPUs were available. At launch 101.0 GiB of RAM was available.
+
+Exit code: 0.
+Wall time: 629.035 seconds (10 minutes 29 seconds to the nearest second).
+Worker limit: 18. Worker threads created: 16.
+Peak simultaneous compiler or kernel-replay processes observed: 16.
+Peak memory charged to the whole run (Linux cgroup memory.peak): 15,150,596,096 bytes (14.11 GiB).
+Peak observed sum of worker resident sets: 38,004,379,648 bytes (35.39 GiB).
+Worker activity and resident sizes were sampled at approximately 50 ms intervals. Summed resident sizes can count shared pages more than once.
+User CPU: 6304.109 seconds. System CPU: 445.110 seconds.
+
+Compiler warning headers (the reader also displays Lean's hints):
+CoverCheck.lean:43:4: warning: Variable name `k` is not explicitly referenced.
+Ridge.lean:17:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Final standard output:
+PASS: 16 required results; 13787 local theorems, three allowed axioms
+PASS: 164 proof modules compiled and replayed

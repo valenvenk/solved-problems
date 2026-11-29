@@ -11,10 +11,10 @@ simple polytope with 28 facets whose graph has diameter 15. It is defined by
 2010 in dimension 43, and the smallest dimension we found in work by other
 authors is 19. Our polytope comes from a 5-dimensional prismatoid of width 6
 with 19 vertices. A second width-6 prismatoid has 20 vertices, answers
-Santos's 2010 question and yields a counterexample in dimension 15. Exact
-computations give the widths and diameters from the printed coordinates. For
-the polytope defined by the 28 inequalities, Lean 4 proves that two of its
-vertices are exactly 15 edges apart.
+Santos's 2010 question and yields a counterexample in dimension 15. From the printed
+coordinates, Lean 4 proves both prismatoid widths and the exact graph
+diameters of the two polytopes using only its three standard axioms
+(Section 7).
 
 **This is not a solution of the Hirsch conjecture.** The conjecture is
 already disproved. This is a smaller counterexample. The paper treats
@@ -45,11 +45,11 @@ This is an unrefereed proof.
 
 | Claim | Evidence |
 | :--- | :--- |
-| A convex 5-prismatoid of width 6 with 19 vertices exists ([`certs/prismatoid19.txt`](certs/prismatoid19.txt), Table 1 of the paper). | Four exact checkers give 175 facets and width 6. No Lean file. |
-| The 28 inequalities in [`certs/polytope14_facets.txt`](certs/polytope14_facets.txt) (Table 5) define a simple polytope of dimension 14 with 28 facets, 27,968 vertices and 195,776 edges. Its vertices e_14 and -e_14 are exactly 15 edges apart. The Hirsch bound is 14. | Three exact checkers, from the inequalities and from the polar. Lean: `polytope14` (one computed fact trusts the compiler). |
-| The diameter of that polytope is exactly 15, and exactly two of its 391,090,528 pairs of vertices are at distance 15. Walks from -e_14 that increase the number of tight rows shared with e_14 at every edge have at most seven edges (the remark in Section 4). | `verify/check_diameter.py` computes every pair distance from the inequalities. `verify/check_pole_walks.py` counts the vertices reached by the increasing walks directly. The all-pairs distances and the walk counts are outside Lean. |
-| A convex 5-prismatoid of width 6 with exactly 20 vertices exists ([`certs/prismatoid20.txt`](certs/prismatoid20.txt), Table 3). It answers the question of Santos (La Gaceta de la RSME 13 (2010), no. 3, p. 535). | Four exact checkers give 190 facets and width 6. Lean: a computation on facet masks (`Prismatoid20.lean`), which trusts the Lean compiler. |
-| The 30 inequalities in [`certs/polytope15_facets.txt`](certs/polytope15_facets.txt) (Table 6) define a simple polytope of dimension 15 with 30 facets and 49,056 vertices. Its diameter is exactly 16, attained only by e_15 and -e_15. | Three exact checkers and `verify/check_diameter.py`. Lean: `polytope15` (distance exactly 16 between the two poles; one computed fact trusts the compiler). |
+| A convex 5-prismatoid of width 6 with 19 vertices exists ([`certs/prismatoid19.txt`](certs/prismatoid19.txt), Table 1 of the paper). | Four exact checkers give 175 facets and width 6. Lean identifies all 19 extreme points and both base facets, counts the 175 facets and proves exact width 6 in the geometric facet graph. |
+| The 28 inequalities in [`certs/polytope14_facets.txt`](certs/polytope14_facets.txt) (Table 5) define a simple polytope of dimension 14 with 28 facets, 27,968 vertices and 195,776 edges. Its vertices e_14 and -e_14 are exactly 15 edges apart. The Hirsch bound is 14. | Three exact checkers use the inequalities and the polar. `Hirsch14.paper_polytope` proves boundedness, dimension, the facet, vertex and edge counts, simplicity and the pole distance. Each inequality has an irredundancy witness. |
+| The diameter of that polytope is exactly 15, and exactly two of its 391,090,528 pairs of vertices are at distance 15. Walks from -e_14 that increase the number of tight rows shared with e_14 at every edge have at most seven edges (the remark in Section 4). | `Hirsch14.paper_diameter` proves the diameter and identifies both maximizing pairs. `verify/check_diameter.py` computes every pair distance. The increasing-walk counts are established separately by `verify/check_pole_walks.py`. |
+| A convex 5-prismatoid of width 6 with exactly 20 vertices exists ([`certs/prismatoid20.txt`](certs/prismatoid20.txt), Table 3). It answers the question of Santos (La Gaceta de la RSME 13 (2010), no. 3, p. 535). | Four exact checkers give 190 facets and width 6. Lean identifies all 20 extreme points and both base facets, counts the 190 facets and proves exact width 6 in the geometric facet graph. |
+| The 30 inequalities in [`certs/polytope15_facets.txt`](certs/polytope15_facets.txt) (Table 6) define a simple polytope of dimension 15 with 30 facets, 49,056 vertices and 367,920 edges. Its diameter is exactly 16, attained only by e_15 and -e_15. | Three exact checkers and `verify/check_diameter.py`. `Hirsch15.paper_polytope` gives boundedness, dimension, the facet, vertex and edge counts, simplicity and the pole distance. Each inequality has an irredundancy witness. `Hirsch15.paper_diameter` proves diameter 16 and identifies its unique maximizing pair. |
 | The smallest earlier bounded counterexample by other authors that the searches located has dimension 19. The smallest full coordinate description that they located has dimension 20. | Literature searches of 26 and 28 November 2026. Earlier work may have been missed. |
 
 Files:
@@ -59,7 +59,7 @@ Files:
 | [`paper.pdf`](paper.pdf) | The paper |
 | [`certs/`](certs/) | The point and inequality coordinates as plain text, and the other certificates used by the table script |
 | [`verify/`](verify/) | The exact checkers and their tests |
-| [`lean/`](lean/) | The Lean files: a small Lake project with Mathlib for the two proofs about the polytopes, and one plain Lean file |
+| [`lean/`](lean/) | The proof sources and inputs in `polytope-proofs/`, the public runner and audit, the file and checksum lists, verification records and the [reader guide](lean/README.md) |
 | [`build/`](build/) | The LaTeX source and `make_tables.py`, which regenerates Tables 1–6, the numerical macros for the examples and the Python command listing |
 | `search/`, `sources/` | The lifting construction, the two programs for the proposition on edge links, and the published examples that one of them reads |
 
@@ -102,20 +102,21 @@ python3 -B build/make_tables.py
 
 ## Lean formalization
 
-Lean 4.36.0 with Mathlib. [`lean/README.md`](lean/README.md) has the
-statements, the axioms, the compile records and what is not in Lean.
+With Elan/Lake and Python installed, run from the result folder
 
-```bash
-(
-  set -e
-  cd lean
-  lake exe cache get
-  lake build OpenMath
-  lake env lean ./Polytope14Geometry.lean   # recorded run: 58.4 s, 3.76 GB
-  lake env lean ./Polytope15Geometry.lean   # recorded run: 120.2 s, 3.70 GB
-  lake env lean Prismatoid20.lean         # plain Lean; recorded runs: 113 s and 180 s
-)
+```sh
+(cd lean && python3 verify-public.py --workers 18)
+python3 -B verify/check_lean_data.py   # the matrices and points in the Lean sources are those of certs/
 ```
+
+Lean 4.36.0 and pinned Mathlib check the stated results using propositional
+extensionality, classical choice and quotient soundness. Each proof module
+is replayed in the kernel. Theorems 1 and 5 are covered by separate
+declarations for their geometric components. The lifts, Santos’s strong $d$-step
+theorem (Theorem 9), the edge-link proposition (Proposition 13) and the
+simplex property of the 20-vertex hull’s lateral facets lie outside these
+proofs.
+[Statements, definitions and resource measurements](lean/README.md)
 
 ## Manuscript files
 

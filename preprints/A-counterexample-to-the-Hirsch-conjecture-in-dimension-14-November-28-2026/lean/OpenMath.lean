@@ -1,1 +1,0 @@
-import OpenMath.Polytope.VertexEdge

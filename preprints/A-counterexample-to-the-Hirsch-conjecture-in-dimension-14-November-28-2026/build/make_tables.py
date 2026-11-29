@@ -603,10 +603,8 @@ COMMANDS = [
      pick("  both counts")),
     ("search/check_links.py", pick("the three counts")),
     ("verify/verify_polytope15.py certs/prismatoid21_dim6.txt --legacy --control-width 7", pick("CONTROL")),
-    (HEAD, "The data of the Lean files are the data of the certificates"),
-    ("lean/check_pts.py", pick("OK")),
-    ("lean/check_polytope15_geometry.py", pick("OK")),
-    ("lean/check_polytope15_geometry.py --dimension 14", pick("OK")),
+    (HEAD, "The data of the Lean proofs are the data of the certificates"),
+    ("verify/check_lean_data.py", pick("PASS")),
 ]
 # The one command that Section "Verification" shows in the text; Appendix B has the whole list.
 EXAMPLE = "verify/check_diameter.py certs/polytope14_facets.txt"

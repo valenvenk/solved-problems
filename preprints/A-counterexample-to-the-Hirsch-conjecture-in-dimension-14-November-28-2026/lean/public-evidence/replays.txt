@@ -1,0 +1,166 @@
+# Selected lines from successful, previously recorded module replays.
+
+[Answer14] PASS Answer14
+[Answer14Data] PASS Answer14Data
+[Answer15] 2026-11-28T22:38:53Z
+[Answer15Data] PASS Answer15Data
+[Bounds] PASS Bounds
+[Certificate] Certificate 12.81 s; 2502716 KiB
+[Check14_27968] Check14_27968	0	2026-11-28T22:00:15Z	1438.16	1181240
+[Check15_49056] Check15_49056	0	2026-11-28T22:07:42Z	8.91	1012136
+[ChunkRead] PASS ChunkRead
+[Classify] Classify 23.12 s; 2492660 KiB
+[Columns] PASS Columns
+[Combine14] Combine14	0	2026-11-28T22:00:23Z	8.46	1046980
+[Combine15] Combine15	0	2026-11-28T22:07:50Z	7.93	1012828
+[Complete] Complete 17.92 s; 2505864 KiB
+[Compressed14] PASS Compressed14
+[Compressed15] PASS Compressed15
+[CompressedCheck] PASS CompressedCheck
+[Count19] Count19 35.45 s; 2376480 KiB
+[Count20] Count20 15.68 s; 2961100 KiB
+[CoverCheck] CoverCheck 11.83 s; 411372 KiB
+[Coverage19] Coverage19 351.90 s; 1401064 KiB
+[Coverage20] Coverage20 995.60 s; 1540272 KiB
+[Data14] Data14	0	2026-11-28T21:30:26Z	13.91	1042528
+[Data15] Data15	0	2026-11-28T21:30:38Z	11.98	1045376
+[Diam14Core] PASS Diam14Core
+[Diam15Core] PASS Diam15Core
+[Dimensions19] Dimensions19 20.58 s; 2718012 KiB
+[Dimensions20] Dimensions20 22.25 s; 2465800 KiB
+[Eager] PASS Eager
+[EdgeFacts] EdgeFacts	0	2026-11-28T21:30:49Z	10.84	1041008
+[Enumerate19] Enumerate19 322.93 s; 992032 KiB
+[Enumerate20] Enumerate20 557.03 s; 1124440 KiB
+[FaceBasis] FaceBasis 18.24 s; 2518496 KiB
+[FaceGeometry] FaceGeometry 18.36 s; 2453380 KiB
+[FacetCount] FacetCount 15.93 s; 2512064 KiB
+[Fast] PASS Fast
+[Fast15Part0] Fast15Part0	0	2026-11-28T21:46:58Z	248.67	1314128
+[Fast15Part1] Fast15Part1	0	2026-11-28T21:51:28Z	270.02	1371336
+[Fast15Part2] Fast15Part2	0	2026-11-28T21:56:13Z	285.84	1309260
+[Fast15Part3] Fast15Part3	0	2026-11-28T21:59:10Z	176.12	1311468
+[Fast15Part4] Fast15Part4	0	2026-11-28T22:02:10Z	180.48	1311164
+[Fast15Part5] Fast15Part5	0	2026-11-28T22:05:45Z	215.23	1315456
+[Fast15Part6] Fast15Part6	0	2026-11-28T22:08:43Z	177.37	1308212
+[Fast15Part7] Fast15Part7	0	2026-11-28T22:10:29Z	106.07	1341612
+[Fast15Words] Fast15Words	0	2026-11-28T21:41:57Z	20.96	1043412
+[FastSound15] FastSound15	0	2026-11-28T21:42:44Z	46.38	1307800
+[Final19] Final19 8.31 s; 2524536 KiB
+[Final20] Final20 9.65 s; 2521628 KiB
+[Frames] Frames 14.20 s; 460588 KiB
+[FullDiameter14] PASS FullDiameter14
+[FullDiameter15] PASS FullDiameter15
+[Geo19] Geo19 16.39 s; 2598612 KiB
+[Geo20] Geo20 19.33 s; 2350584 KiB
+[GeoBounds] PASS GeoBounds
+[GeoDiameter] PASS GeoDiameter
+[GeoEdges] PASS GeoEdges
+[GeoTable] PASS GeoTable
+[GeoWalk] GeoWalk 13.21 s; 2500396 KiB
+[Hirsch14] PASS Hirsch14
+[Hirsch15] PASS Hirsch15
+[IncBase] IncBase	0	2026-11-28T21:30:12Z	13.75	1038884
+[IncidentFacets] PASS IncidentFacets
+[Landmark] PASS Landmark
+[Layer14] Layer14	0	2026-11-28T21:35:41Z	282.00	1145200
+[Layer15] Layer15	0	2026-11-28T22:07:33Z	430.06	1154628
+[Numerics14] PASS Numerics14
+[Numerics14Base] PASS Numerics14Base
+[Numerics14Piece0] PASS Numerics14Piece0
+[Numerics14Piece1] PASS Numerics14Piece1
+[Numerics14Piece2] PASS Numerics14Piece2
+[Numerics14Piece3] PASS Numerics14Piece3
+[Numerics14Piece4] PASS Numerics14Piece4
+[Numerics14Piece5] PASS Numerics14Piece5
+[Numerics14Piece6] PASS Numerics14Piece6
+[Numerics14Piece7] PASS Numerics14Piece7
+[Numerics14Piece8] PASS Numerics14Piece8
+[Numerics14Piece9] PASS Numerics14Piece9
+[Numerics15] PASS Numerics15
+[Numerics15Base] PASS Numerics15Base
+[Numerics15Piece0] PASS Numerics15Piece0
+[Numerics15Piece1] PASS Numerics15Piece1
+[Numerics15Piece10] PASS Numerics15Piece10
+[Numerics15Piece11] PASS Numerics15Piece11
+[Numerics15Piece12] PASS Numerics15Piece12
+[Numerics15Piece13] PASS Numerics15Piece13
+[Numerics15Piece14] PASS Numerics15Piece14
+[Numerics15Piece15] PASS Numerics15Piece15
+[Numerics15Piece2] PASS Numerics15Piece2
+[Numerics15Piece3] PASS Numerics15Piece3
+[Numerics15Piece4] PASS Numerics15Piece4
+[Numerics15Piece5] PASS Numerics15Piece5
+[Numerics15Piece6] PASS Numerics15Piece6
+[Numerics15Piece7] PASS Numerics15Piece7
+[Numerics15Piece8] PASS Numerics15Piece8
+[Numerics15Piece9] PASS Numerics15Piece9
+[OpenMath.Polytope.CodimensionFacets] replaying OpenMath.Polytope.CodimensionFacets; process exit status 0
+[OpenMath.Polytope.FaceSpan] replaying OpenMath.Polytope.FaceSpan; process exit status 0
+[OpenMath.Polytope.FacetDimension] replaying OpenMath.Polytope.FacetDimension; process exit status 0
+[OpenMath.Polytope.Facets] replaying OpenMath.Polytope.Facets; process exit status 0
+[OpenMath.Polytope.Polytope14GeometryCore] replaying OpenMath.Polytope.Polytope14GeometryCore; process exit status 0
+[OpenMath.Polytope.Polytope15GeometryCore] replaying OpenMath.Polytope.Polytope15GeometryCore; process exit status 0
+[OpenMath.Polytope.VertexEdge] PASS OpenMath.Polytope.VertexEdge
+[Packed] Packed	0	2026-11-28T21:29:58Z	15.75	1232832
+[PackedGraph14Part0] PASS PackedGraph14Part0
+[PackedGraph14Part1] PASS PackedGraph14Part1
+[PackedGraph14Part10] PASS PackedGraph14Part10 (cached replay)
+[PackedGraph14Part11] PASS PackedGraph14Part11 (cached replay)
+[PackedGraph14Part12] PASS PackedGraph14Part12 (cached replay)
+[PackedGraph14Part13] PASS PackedGraph14Part13 (cached replay)
+[PackedGraph14Part2] PASS PackedGraph14Part2
+[PackedGraph14Part3] PASS PackedGraph14Part3
+[PackedGraph14Part4] PASS PackedGraph14Part4
+[PackedGraph14Part5] PASS PackedGraph14Part5 (cached replay)
+[PackedGraph14Part6] PASS PackedGraph14Part6 (cached replay)
+[PackedGraph14Part7] PASS PackedGraph14Part7 (cached replay)
+[PackedGraph14Part8] PASS PackedGraph14Part8 (cached replay)
+[PackedGraph14Part9] PASS PackedGraph14Part9 (cached replay)
+[PackedGraph15Part0] PASS PackedGraph15Part0
+[PackedGraph15Part1] PASS PackedGraph15Part1
+[PackedGraph15Part10] PASS PackedGraph15Part10 (cached replay)
+[PackedGraph15Part11] PASS PackedGraph15Part11 (cached replay)
+[PackedGraph15Part12] PASS PackedGraph15Part12 (cached replay)
+[PackedGraph15Part13] PASS PackedGraph15Part13
+[PackedGraph15Part14] PASS PackedGraph15Part14
+[PackedGraph15Part15] PASS PackedGraph15Part15
+[PackedGraph15Part16] PASS PackedGraph15Part16
+[PackedGraph15Part17] PASS PackedGraph15Part17
+[PackedGraph15Part18] PASS PackedGraph15Part18
+[PackedGraph15Part19] PASS PackedGraph15Part19
+[PackedGraph15Part2] 2026-11-28T22:23:04Z
+[PackedGraph15Part20] PASS PackedGraph15Part20
+[PackedGraph15Part21] PASS PackedGraph15Part21
+[PackedGraph15Part22] PASS PackedGraph15Part22
+[PackedGraph15Part23] PASS PackedGraph15Part23
+[PackedGraph15Part3] 2026-11-28T22:24:51Z
+[PackedGraph15Part4] PASS PackedGraph15Part4 (cached replay)
+[PackedGraph15Part5] PASS PackedGraph15Part5 (cached replay)
+[PackedGraph15Part6] PASS PackedGraph15Part6 (cached replay)
+[PackedGraph15Part7] PASS PackedGraph15Part7 (cached replay)
+[PackedGraph15Part8] PASS PackedGraph15Part8 (cached replay)
+[PackedGraph15Part9] PASS PackedGraph15Part9 (cached replay)
+[PackedLookup] PackedLookup	0	2026-11-28T21:41:18Z	18.12	1053224
+[PairCard] PASS PairCard
+[PairTotal14] PASS PairTotal14
+[PairTransport] PASS PairTransport
+[Paper14Core] PASS Paper14Core
+[Paper15Core] PASS Paper15Core
+[PaperFacets] replaying PaperFacets; process exit status 0
+[ProfileRead] PASS ProfileRead
+[Quick] PASS Quick
+[Rapid] PASS Rapid
+[RealHull] RealHull 22.88 s; 2344720 KiB
+[RealMasks19] RealMasks19 496.57 s; 2104912 KiB
+[RealMasks20] RealMasks20 449.83 s; 2209292 KiB
+[Ridge] Ridge 16.65 s; 2505112 KiB
+[ScanProof] ScanProof	0	2026-11-28T21:41:37Z	18.14	1045344
+[SharedRows] PASS SharedRows
+[SignedColumns] PASS SignedColumns
+[Upper19] Upper19 13.58 s; 2560828 KiB
+[Upper20] Upper20 27.39 s; 2295388 KiB
+[Walk] Walk 14.00 s; 423984 KiB
+[Width19] Width19 28.54 s; 454328 KiB
+[Width20] Width20 33.28 s; 524760 KiB
+[WordFile] PASS WordFile

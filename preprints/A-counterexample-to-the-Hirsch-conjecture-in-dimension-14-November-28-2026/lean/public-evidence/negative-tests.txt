@@ -1,0 +1,42 @@
+Public verifier controls (exit code and diagnostic).
+0 PASS: public file hashes and dependency coverage (164 proof modules)
+1 Checksum file and public file list disagree
+1 SHA-256 mismatch: polytope-proofs/Compressed14/b0.bin
+1 File list differs from the module and data dependencies: ['polytope-proofs/Extra.lean']
+1 File list differs from the module and data dependencies: ['polytope-proofs/Frames.lean']
+0 Compiling and replaying 4 proof modules with up to 2 worker(s)
+[1/4] FullDiameter14
+[2/4] Count20
+[3/4] Count19
+[4/4] FullDiameter15
+PASS: 16 required results; 16 local theorems, three allowed axioms
+PASS: 4 proof modules compiled and replayed
+
+Axiom audit controls (the input is deliberately invalid).
+ExtraAssumption 1 PublicAudit.lean:10:0: error: New axiom NewUnusedAssumption
+NativeProof 1 PublicAudit.lean:10:0: error: CanaryNativeProof depends on CanaryNativeProof._native.native_decide.ax_1_1
+RequiredName 1 PublicAudit.lean:9:0: error: Missing theorem Hirsch14.missing_diameter
+
+To reproduce the placeholder test from the Lean directory with Elan available:
+python3 public-evidence/test-sorry.py
+
+The unmodified PublicAudit first accepted a four-module fixture with sixteen
+ordinary theorems. One fixture module then gained a seventeenth theorem,
+placeholderControl : False, whose proof was sorry. It compiled with exit 0:
+Count20.lean:4:8: warning: declaration uses `sorry`
+
+The strict audit exited 1 with this diagnostic:
+./PublicAudit.lean:9:0: error: placeholderControl depends on sorryAx
+
+The test command exited 0 after checking both exit codes and diagnostics:
+PASS: the proof module compiled and PublicAudit rejected its sorryAx dependency
+
+Printed coefficient and seed controls recorded with the original proofs.
+Changed the first printed coefficient by +1 in a temporary copy.
+ValueError: dimension 14 row mismatch
+Mutant19.lean:27:146: error: Tactic `decide` proved that the proposition
+  byPair pts 0 1 =
+    [1023, 3139, 9475, 10499, 11267, 65619, 66067, 66307, 66627, 66819, 133187, 133379, 262467, 393283, 393475]
+is false
+Command exited with non-zero status 1
+13.28 s; 578848 KiB

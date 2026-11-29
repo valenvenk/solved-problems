@@ -76,10 +76,6 @@
 \out{the three counts agree in all 411 configurations; every link has zero or an even number of at least four type changes}
 \cmd{python3 verify/verify\_polytope15.py certs/prismatoid21\_dim6.txt --legacy --control-width 7}
 \out{CONTROL dimension 6, 21 vertices, 382 facets, width 7}
-\cmdhead{The data of the Lean files are the data of the certificates}
-\cmd{python3 lean/check\_pts.py}
-\out{OK: 20 rows in the Lean file, 20 in the certificate, identical: True}
-\cmd{python3 lean/check\_polytope15\_geometry.py}
-\out{OK: Polytope15Geometry.lean matches all 30 rows and 30 weights}
-\cmd{python3 lean/check\_polytope15\_geometry.py --dimension 14}
-\out{OK: Polytope14Geometry.lean matches all 28 rows and 28 weights}
+\cmdhead{The data of the Lean proofs are the data of the certificates}
+\cmd{python3 verify/check\_lean\_data.py}
+\out{PASS: the Lean matrices, points and second pair are those of the certificates and of Proposition 4}

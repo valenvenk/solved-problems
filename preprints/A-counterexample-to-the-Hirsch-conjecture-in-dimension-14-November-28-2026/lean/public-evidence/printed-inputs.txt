@@ -1,0 +1,6 @@
+100 local kernel constants; 53 source definitions or proof-argument signatures; 10 geometry and graph statements; 8 row geometry statements; every local dependency and source range accounted for.
+PASS every entry and row label of the 28 × 14 matrix
+PASS every entry and row label of the 30 × 15 matrix
+PASS all 95 exact rational coordinates and row labels of the 19-point hull
+PASS all 100 exact rational coordinates and row labels of the 20-point hull
+PASS facet, vertex and edge counts, distances, maximizing pair counts, both complementary tight-row sets and 391,090,528 total unordered distinct pairs match the printed values.

@@ -60,11 +60,9 @@ disproved the bounded conjecture in 2010 in dimension 43, and the smallest
 dimension we found in work by other authors is 19. Our polytope comes
 from a 5-dimensional prismatoid of width 6 with 19 vertices. A second
 width-6 prismatoid has 20 vertices, answers Santos's 2010 question and
-yields a counterexample in dimension 15. Exact
-computations give the widths and diameters from the printed coordinates.
-For the polytope defined by the 28 inequalities, Lean~4 proves that two
-of its vertices are exactly 15 edges apart
-(Section~\ref{sec:verification}).
+yields a counterexample in dimension 15. From the printed coordinates, Lean~4 proves both
+prismatoid widths and the exact graph diameters of the two polytopes
+using only its three standard axioms (Section~\ref{sec:verification}).
 \end{abstract}
 
 \maketitle
@@ -515,8 +513,8 @@ with $e_{15}$ at every edge have at most $\FifteenGainLast$ edges.
 \end{proof}
 
 The coordinates of $\Qtw$ and the inequalities for $\Pfif$ appeared in the
-\href{https://github.com/valenvenk/solved-problems/tree/fd043e302d1e8742900bd24dfad5c7e69a4d0007/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-15-November-27-2026}{first edition of this paper} on 27~November 2026. The geometric Lean proof of
-the pole distance (Section~\ref{sec:verification}) followed the same day.
+\href{https://github.com/valenvenk/solved-problems/tree/fd043e302d1e8742900bd24dfad5c7e69a4d0007/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-15-November-27-2026}{first edition of this paper} on 27~November 2026. A Lean proof of
+the pole distance using a compiler-assisted table check followed the same day.
 
 \section{The incidence patterns of the two prismatoids}\label{sec:patterns}
 
@@ -602,7 +600,7 @@ beyond a two-cycle.
   {The \href{https://github.com/valenvenk/solved-problems}{public repository}
    holds the edition of 27~November 2026. Publication of the dimension-14 files is pending
    (\FourteenPublicCommit{}, \FourteenPublicDate).}
-  {The dimension-14 verification files are available in the
+  {The first dimension-14 verification files appeared in the
    \href{\FourteenPublicTree}{result folder at commit \FourteenPublicCommit}
    (\FourteenPublicDate).}
 In the result folder, \texttt{certs/} holds the points and inequalities as
@@ -612,7 +610,7 @@ Proposition~\ref{prop:links}, and \texttt{sources/} the published examples
 with 24, 25, 28 and 48 vertices.
 
 The \href{https://github.com/valenvenk/solved-problems/tree/main/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026}{complete edition}
-includes the PDF and its sources. The script \texttt{build/make\_tables.py}
+includes the current Lean proofs, the PDF and its sources. The script \texttt{build/make\_tables.py}
 reruns the checkers and regenerates
 Tables~\ref{tab:points19}--\ref{tab:polytope15} and the computed numbers of
 Sections~\ref{sec:prismatoid} to~\ref{sec:verification}, including those of
@@ -627,8 +625,8 @@ integers and rationals. For example, in the result folder:
 \end{samepage}
 
 \smallskip\noindent
-Appendix~\ref{app:commands} lists the Python checks and the commands to
-build the Lean library and check the three example files, with selected output.
+Appendix~\ref{app:commands} lists the Python checks and the command to
+build, audit and replay the Lean proofs.
 
 \medskip\noindent\textbf{The prismatoids.} One program
 (\texttt{verify\_prismatoid.py}) tests the supporting
@@ -689,75 +687,32 @@ program also prints the counts of Remark~\ref{rem:walks}. For its lower
 bound alone, \texttt{check\_pole\_walks.py} follows only edges that increase
 the number of tight rows shared with the far pole.
 
-\medskip\noindent\textbf{Formal verification.} Allamigeon, Canu and Strub
-previously verified the bounded counterexamples of dimensions 20 and 23
-in Coq~\cite{acs}. Three Lean~4 files treat the specific examples. The
-two geometric proofs use the general module \texttt{VertexEdge.lean} of
-the Lake library \texttt{OpenMath}.
+\medskip\noindent\textbf{Formal verification.}
+Allamigeon, Canu and Strub previously verified bounded counterexamples of
+dimensions 20 and 23 in Coq~\cite{acs}. For the two polytopes in
+Appendix~A, Lean proves that the printed inequalities are irredundant and
+define bounded simple polytopes. In dimension $14$ it counts $28$ facets,
+$\FourteenVertices$ vertices and $\FourteenEdges$ edges. The poles are
+$\FourteenDistance$ edges apart, the diameter is $\FourteenDiameter$,
+and exactly two unordered pairs attain it, the poles and the pair specified
+in Proposition~\ref{prop:diameter}. In dimension $15$ it counts $30$ facets,
+$\FifteenVertices$ vertices and $\FifteenEdges$ edges. The poles are the
+unique pair at the diameter of $\FifteenDiameter$.
 
-\texttt{Polytope14Geometry.lean} treats the set $P\subset\mathbb{R}^{14}$
-of Theorem~\ref{thm:polytope}, with Mathlib's extreme points as vertices. It defines an
-edge between distinct $u,v$ by requiring that $[u,v]$ be an extreme
-subset of $P$ in the sense of Mathlib. A walk is a list of points in which
-every two consecutive points form an edge. The theorem
-\texttt{polytope14} states that $P$ is bounded, contains $0$ in its
-interior and has affine span $\mathbb{R}^{14}$. For each $i$ some point
-violates the $i$th inequality and satisfies the other $27$. The set $P$ has
-exactly \FourteenVertices{} extreme points, each satisfying exactly $14$ of the
-inequalities with equality. The poles $e_{14}$ and $-e_{14}$ are extreme
-points. Every walk from one pole to the other has at least $\FourteenDistance$
-edges, and a walk with exactly $\FourteenDistance$ edges exists. The facets of
-a full-dimensional polytope correspond to the inequalities in an irredundant
-halfspace description. The count of $28$ facets uses this fact outside Lean.
-The count of $\FourteenEdges$ edges also uses the degree calculation in
-the proof of Theorem~\ref{thm:polytope}.
-
-The general module starts with a nonempty finite list of points of a
-convex set in $\mathbb{R}^n$. At each listed point, $n$ linear
-inequalities valid on the whole set are tight. For each of these there is
-a listed neighbour that relaxes it and keeps the other $n-1$ tight. Then the
-listed points are extreme, the segments to the neighbours are edges, every
-edge at a listed point ends at one of its neighbours, and the convex set
-is the convex hull of the list. The kernel checks this part with the three
-standard axioms of Lean. For $P$ the list has \FourteenVertices{} points.
-One compiler-assisted computation, \texttt{table\_ok}, checks each
-denominator is positive, tests the coordinates against all $28$ rows and
-recovers each record's index from its tight rows. It checks which rows
-each of the $14$ neighbours keeps and drops. Along each step the layer
-number can increase by at most one. The same computation checks the pole
-coordinates, their layers $0$ and $\FourteenDistance$, and the successive
-neighbours on a specified walk of $\FourteenDistance$ steps. The theorem
-depends on the three standard axioms and the one axiom that
-\texttt{native\_decide} adds for this table. The separate theorem
-\texttt{geometry\_facts} uses only the standard axioms for boundedness,
-extremality of the two poles, interiority of $0$ and the $28$ witnesses
-of irredundancy.
-% LEAN-STATUS: the statement about the set P of dimension 14 is formalised since 28 November 2026.
-% Proposition (exact diameter, all pairs) is not formalised.
-
-Theorem~\ref{thm:polytope} is a statement about the 28 inequalities. It does
-not depend on the prismatoid $Q$, on the lifts or on Santos's theorem, and
-neither does the Lean proof. No Lean file treats $Q$: the width in
-Theorem~\ref{thm:prismatoid19} rests on the exact programs above.
-
-The all-pairs diameter and the count of extremal pairs in both
-Proposition~\ref{prop:diameter} and Theorem~\ref{thm:polytope15} are
-established by the exact programs above and lie outside the Lean proofs.
-
-For the polytope $\Pfif$ of Theorem~\ref{thm:polytope15}, the file
-\texttt{Polytope15Geometry.lean} proves the statement of the same form
-(theorem \texttt{polytope15}, with $30$ rows, \FifteenVertices{} extreme points
-and distance $\FifteenDistance$ between $e_{15}$ and $-e_{15}$), with the
-same use of the compiler. The third file, \texttt{Prismatoid20.lean}, uses
-plain Lean without Mathlib and its own finite definitions for $\Qtw$. The
-kernel checks the two base sizes, and five compiler-assisted calculations
-count the facet
-masks, find both bases among them, and show that the masks containing each
-input point have only that point in common. Each lateral mask contains five
-points. The breadth-first search returns distance six between the bases. The
-paper identifies these masks with facets and their steps with ridge crossings
-in $\Qtw$. This identification, the constructions of the two polytopes from
-the two prismatoids and Santos's strong $d$-step theorem are outside Lean.
+For the two starting hulls, Lean counts $19$ vertices and $\NineteenFacets$
+facets, and $20$ vertices and $\TwentyFacets$ facets, respectively.
+It proves that the width of each is six by exhibiting a walk of six ridge
+crossings between the bases and ruling out every shorter walk. These are
+component results for Theorems~\ref{thm:prismatoid19} and~\ref{thm:prismatoid20}.
+Neither theorem is stated in full as a single Lean declaration. The kernel replays the proofs. Their only permitted axioms
+are propositional extensionality, classical choice and quotient soundness.
+The program \texttt{verify/check\_lean\_data.py} checks that the matrices,
+points and rows in the Lean sources are those of the certificates and of
+Proposition~\ref{prop:diameter}.
+The Lean proofs omit, in particular, the lifts connecting the prismatoids to the polytopes,
+Santos's strong $d$-step theorem, Proposition~\ref{prop:links}, the assertion
+that every lateral facet of $\Qtw$ is a simplex, and the rounding and
+deletion experiments.
 
 \section{How the examples were found, and what did not work}\label{sec:search}
 
@@ -961,21 +916,18 @@ of Tables~\ref{tab:lifts} and~\ref{tab:lifts20}. It takes about ten minutes
 and must leave \texttt{build/tables/} unchanged.
 
 \smallskip\noindent
-The proofs use Lean~4.36.0. Run these commands in order in one shell,
-starting in the result folder. The first fetches the compiled Mathlib and
-builds the library \texttt{OpenMath}. The last file is plain Lean without
-Mathlib and prints six axiom lists (\texttt{lean/README.md}).
+From the \texttt{lean/} directory run the following command with Python,
+Elan and Lake installed. It uses Lean~4.36.0 and fetches the pinned
+Mathlib cache if needed. The compiler reports two style warnings, an
+unused pattern variable in \texttt{CoverCheck.lean} (line~43) and a
+deprecated lemma name in \texttt{Ridge.lean} (line~17). With the dependencies
+already cached, the run took 10 minutes 29 seconds on a 20-core NVIDIA GB10,
+with up to 16 workers running concurrently.
 
 {\footnotesize\raggedright\frenchspacing
-\cmd{cd lean \&\& lake exe cache get \&\& lake build OpenMath}
-\cmd{lake env lean ./Polytope14Geometry.lean}
-\out{\char13 Polytope14Geometry.geometry\_facts\char13{} depends on axioms: [propext, Classical.choice, Quot.sound]}
-\out{\char13 Polytope14Geometry.polytope14\char13{} depends on axioms: [propext, Classical.choice, Quot.sound, table\_ok.\_native.native\_decide.ax\_1\_1]}
-\cmd{lake env lean ./Polytope15Geometry.lean}
-\out{\char13 Polytope15Geometry.geometry\_facts\char13{} depends on axioms: [propext, Classical.choice, Quot.sound]}
-\out{\char13 Polytope15Geometry.polytope15\char13{} depends on axioms: [propext, Classical.choice, Quot.sound, table\_ok.\_native.native\_decide.ax\_1\_1]}
-\cmd{lake env lean Prismatoid20.lean}
-\out{\char13 Prismatoid20.width\_is\_six\char13{} depends on axioms: [propext, Classical.choice, Quot.sound, width\_is\_six.\_native.native\_decide.ax\_1\_1]}
+\cmd{python3 verify-public.py --workers 18}
+\out{PASS: 16 required results; 13787 local theorems, three allowed axioms}
+\out{PASS: 164 proof modules compiled and replayed}
 }
 
 \end{document}

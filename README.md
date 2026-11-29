@@ -15,7 +15,7 @@ is the title of the paper and its date.
 
 | Result | What is claimed | Evidence | Lean |
 | :--- | :--- | :--- | :---: |
-| [A counterexample to the Hirsch conjecture in dimension 14](preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026/) | A simple polytope of dimension 14 with 28 facets in which two vertices are 15 edges apart. The Hirsch bound is 14. The same paper has a polytope of dimension 15 with 30 facets in which two vertices are 16 edges apart. | Three checks of each pole distance, an all-pairs diameter computation for each polytope, and four width checks for each starting prismatoid | 🟢 for the two polytopes, 🟡 for the 20-vertex prismatoid, ⬜ for the 19-vertex prismatoid |
+| [A counterexample to the Hirsch conjecture in dimension 14](preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026/) | A simple polytope of dimension 14 with 28 facets in which two vertices are 15 edges apart. The Hirsch bound is 14. The same paper has a polytope of dimension 15 with 30 facets in which two vertices are 16 edges apart. | Three checks of each pole distance, an all-pairs diameter computation for each polytope, and four width checks for each starting prismatoid | ✅ for both inequality polytopes, 🟡 for the two prismatoid theorems |
 
 **This is not a solution of the Hirsch conjecture.** Santos disproved the
 conjecture for bounded polytopes in 2010, in dimension 43. The result here
@@ -31,14 +31,14 @@ which treated dimension 15 alone. That archive also has a second
 construction in dimension 15 and an earlier Lean proof in a graph of row
 exchanges, which this paper leaves out.
 
-For each of the two polytopes, Lean proves full dimension, irredundancy of
-the inequalities and the exact edge distance between two vertices (15 in
-dimension 14, 16 in dimension 15). One computed fact in each proof trusts
-the Lean compiler. The paper identifies the inequalities with facets. For
-the 20-vertex prismatoid, Lean computes distance 6 in a graph of facet
-masks, and that computation trusts the Lean compiler too. The paper
-identifies its steps with ridge crossings of the convex hull. The 19-vertex
-prismatoid has no Lean file.
+For the two bounded polytopes, Lean proves that every printed inequality
+defines a distinct, necessary facet. It counts all vertices and edges.
+The pole distances and exact diameters are 15 and 16, respectively.
+Exactly two unordered pairs attain 15 in dimension 14, and only the poles
+attain 16 in dimension 15. For the two starting prismatoids Lean proves
+the vertex and facet counts (19 and 175, 20 and 190), identifies both bases
+and proves width 6. These are separate statements covering parts of
+Theorems 1 and 5. The proofs use only the three standard axioms.
 
 A folder contains:
 
@@ -49,7 +49,7 @@ A folder contains:
 | `build/` | The LaTeX source of the paper and the script that makes its tables from the certificates |
 | `certs/` | The certificates |
 | `verify/` | The exact checkers (Python standard library) |
-| `lean/` | The Lean files, with what they prove and what they do not |
+| `lean/` | The Lean proofs and inputs, the verification command, the axiom audit and the statements and definitions |
 | `search/`, `sources/` | Other programs that the paper names, and published examples that they read |
 
 ## How the results were produced

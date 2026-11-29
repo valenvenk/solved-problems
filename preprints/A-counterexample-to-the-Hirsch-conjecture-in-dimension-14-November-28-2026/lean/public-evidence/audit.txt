@@ -1,0 +1,2 @@
+PASS: 16 required results; 13787 local theorems, three allowed axioms
+1.72 wall 1.25 user 0.46 system 2908236 max_rss_KiB

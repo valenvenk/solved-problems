@@ -1,0 +1,18 @@
+{
+  "commit": "f762d62bbdd4c9cf299984b5eea432728997e51e",
+  "directory": "preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026/lean",
+  "files": {
+    "Polytope14Geometry.lean": {
+      "sha256": "422a1aaeb9d0c20b0acd0a315210afe470e8515825c728b6c40e587ef4c302b1",
+      "git_blob": "b024e2a1be25bc90ca69928b66b359e7b361bc3b"
+    },
+    "Polytope15Geometry.lean": {
+      "sha256": "c0861c852823f69e18012a93ce116577cb07fafa19aef2d0db82550d03c46273",
+      "git_blob": "c2a6c5cd64a0cb137e8812e5edf2a8a1f000e8d3"
+    },
+    "Prismatoid20.lean": {
+      "sha256": "285161003475b2d6d856d6567cf35b82777967a537bc71a55a546cb002d9bfa7",
+      "git_blob": "c0189d2029d9b57a8ece1cf5d8c5c3ea12d32ab5"
+    }
+  }
+}
