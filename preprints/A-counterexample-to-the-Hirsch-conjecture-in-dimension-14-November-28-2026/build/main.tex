@@ -31,6 +31,8 @@
 % One command and the lines that it prints (Section "Verification" and Appendix B; tables/commands.tex).
 \newcommand{\cmd}[1]{\par\smallskip\noindent\texttt{\$ #1}\par}
 \newcommand{\out}[1]{{\leftskip1.5em\noindent\texttt{#1}\par}}
+% \brk ends a line of a printed command with a shell continuation.
+\newcommand{\brk}{\ \char92\newline\hspace*{2em}}
 \newcommand{\cmdhead}[1]{\par\medskip\noindent{\normalfont\itshape #1}\par}
 
 \title{A counterexample to the Hirsch conjecture in dimension 14}
@@ -78,15 +80,15 @@ wrote the search programs and the exact checkers and did the literature
 searches, and each checked what the other had produced. The first draft of
 this paper was written by an LLM.
 
-Readers can repeat every check (Section~\ref{sec:verification}). That
-section also says what Lean~4 (version 4.36.0) proves, what it trusts and
-what lies outside it.
+Appendix~\ref{app:commands} gives commands to reproduce the computations
+used to verify the stated results. Section~\ref{sec:verification} says what
+Lean~4 (version 4.36.0) proves, what it trusts and what lies outside it.
 
 % The commit and the date of the dimension-14 result come from public_commit.tex.
 % The dates are those of the commits, in Pacific time.
 The dimension-15 result was first published on GitHub, at \repourl, in
-commit \texttt{6ec8e14} on 27 November 2026, and its Lean theorem in commit
-\texttt{fd043e3} on the same day. The dimension-14 result was first
+commit \texttt{6ec8e14} on 27 November 2026, and the geometric Lean proof of
+its pole distance in commit \texttt{fd043e3} on the same day. The dimension-14 result was first
 published there in commit \FourteenPublicCommit{} on \FourteenPublicDate.
 This is an unrefereed proof.
 \end{quote}
@@ -609,8 +611,11 @@ plain text, \texttt{verify/} the checkers, \texttt{lean/} the Lean project,
 Proposition~\ref{prop:links}, and \texttt{sources/} the published examples
 with 24, 25, 28 and 48 vertices.
 
-The \href{https://github.com/valenvenk/solved-problems/tree/main/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026}{complete edition}
-includes the current Lean proofs, the PDF and its sources. The script \texttt{build/make\_tables.py}
+The certificates, checkers and Lean proofs that this paper describes are in the
+\href{https://github.com/valenvenk/solved-problems/tree/3f08bf673175f8b8c99de0d647678e62ed915da6/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026}{result folder at commit \texttt{3f08bf6}}
+(28~November 2026). The
+\href{https://github.com/valenvenk/solved-problems/tree/main/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026}{current edition}
+has the PDF of this version and its sources. The script \texttt{build/make\_tables.py}
 reruns the checkers and regenerates
 Tables~\ref{tab:points19}--\ref{tab:polytope15} and the computed numbers of
 Sections~\ref{sec:prismatoid} to~\ref{sec:verification}, including those of

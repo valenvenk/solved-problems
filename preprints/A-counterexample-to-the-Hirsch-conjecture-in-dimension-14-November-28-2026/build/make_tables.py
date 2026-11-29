@@ -550,6 +550,15 @@ numbers["FifteenGainLast"] = len(ap["gain_from_minus"]) - 2
 numbers["FifteenGainVertices"] = sum(ap["gain_from_minus"])
 
 # --- the commands of the section "Verification" and the lines that they print ----------
+def tex_cmd(text, width=90):
+    """A printed command. A command longer than one line of the listing is broken at a space with a
+    shell continuation (\\brk prints a backslash and starts a new line), so that it can be copied and run."""
+    if len(text) <= width:
+        return tex_tt(text)
+    cut = text.rindex(" ", 0, width - 2)
+    return tex_tt(text[:cut]) + "\\brk " + tex_tt(text[cut + 1:])
+
+
 def tex_tt(text):
     for a, b in (("\\", "\\textbackslash{}"), ("_", "\\_"), ("{", "\\{"), ("}", "\\}"), ("#", "\\#"), ("%", "\\%"),
                  ("&", "\\&"), ("$", "\\$")):
@@ -609,27 +618,31 @@ COMMANDS = [
 # The one command that Section "Verification" shows in the text; Appendix B has the whole list.
 EXAMPLE = "verify/check_diameter.py certs/polytope14_facets.txt"
 assert EXAMPLE in [command for command, _ in COMMANDS]
-with open(OUT / "commands.tex", "w") as f, open(OUT / "command_example.tex", "w") as example:
-    f.write("% made by make_tables.py: each command was run in the folder that holds certs/ and verify/\n")
-    example.write("% made by make_tables.py: the block of commands.tex for the command shown in the text\n")
-    for command, choose in COMMANDS:
-        if command is HEAD:
-            f.write("\\cmdhead{" + choose + "}\n")
-            continue
-        result = subprocess.run([sys.executable, "-B", *command.split()], cwd=ROOT, capture_output=True, text=True)
-        assert result.returncode == 0, command + "\n" + result.stdout + result.stderr
-        shown = choose(result.stdout.splitlines())
-        assert shown, command
-        block = "\\cmd{python3 " + tex_tt(command) + "}\n" + "".join("\\out{" + tex_tt(line) + "}\n" for line in shown)
-        f.write(block)
-        if command == EXAMPLE:
-            example.write(block)
-
+# The numbers are written first: the last command of the listing (verify/check_lean_data.py) reads
+# tables/numbers.tex, and it must read the numbers of this run, not those of an earlier one.
 with open(OUT / "numbers.tex", "w") as f:
     f.write("% made by make_tables.py; do not edit\n")
     for name, value in sorted(numbers.items()):
         text = thousands(value) if isinstance(value, int) else value
         f.write(f"\\newcommand{{\\{name}}}{{{text}}}\n")
+
+# The listing is written after every command has run, so a failing command leaves the old listing in place.
+listing = ["% made by make_tables.py: each command was run in the folder that holds certs/ and verify/\n"]
+example = ["% made by make_tables.py: the block of commands.tex for the command shown in the text\n"]
+for command, choose in COMMANDS:
+    if command is HEAD:
+        listing.append("\\cmdhead{" + choose + "}\n")
+        continue
+    result = subprocess.run([sys.executable, "-B", *command.split()], cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 0, command + "\n" + result.stdout + result.stderr
+    shown = choose(result.stdout.splitlines())
+    assert shown, command
+    block = "\\cmd{" + tex_cmd("python3 " + command) + "}\n" + "".join("\\out{" + tex_tt(line) + "}\n" for line in shown)
+    listing.append(block)
+    if command == EXAMPLE:
+        example.append(block)
+(OUT / "commands.tex").write_text("".join(listing))
+(OUT / "command_example.tex").write_text("".join(example))
 print("wrote", ", ".join(sorted(p.name for p in OUT.iterdir())))
 for name, value in sorted(numbers.items()):
     print(f"  {name} = {value}")
