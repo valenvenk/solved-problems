@@ -1,6 +1,6 @@
 # A counterexample to the Hirsch conjecture in dimension 14
 
-Valen Venkatesh · 28 November 2026
+Valen Venkatesh · 29 November 2026
 
 [Paper](paper.pdf) · [Certificates](certs/) · [Exact checkers](verify/) · [Lean files and their scope](lean/README.md)
 
