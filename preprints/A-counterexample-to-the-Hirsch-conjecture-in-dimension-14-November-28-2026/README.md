@@ -1,6 +1,6 @@
 # A counterexample to the Hirsch conjecture in dimension 14
 
-Valen Venkatesh · 29 November 2026
+Valen Venkatesh · 3 December 2026
 
 [Paper](paper.pdf) · [Certificates](certs/) · [Exact checkers](verify/) · [Lean files and their scope](lean/README.md)
 
@@ -58,7 +58,7 @@ Files:
 | :--- | :--- |
 | [`paper.pdf`](paper.pdf) | The paper |
 | [`certs/`](certs/) | The point and inequality coordinates as plain text, and the other certificates used by the table script |
-| [`verify/`](verify/) | The exact checkers and their tests |
+| [`verify/`](verify/) | The exact checkers and their tests. [`verify/standard_tools/`](verify/standard_tools/) is a separate check with lrs, cdd and polymake |
 | [`lean/`](lean/) | The proof sources and inputs in `polytope-proofs/`, the public runner and audit, the file and checksum lists, verification records and the [reader guide](lean/README.md) |
 | [`build/`](build/) | The LaTeX source and `make_tables.py`, which regenerates Tables 1–6, the numerical macros for the examples and the Python command listing |
 | `search/`, `sources/` | The lifting construction, the two programs for the proposition on edge links, and the published examples that one of them reads |
@@ -99,6 +99,30 @@ the computed numbers about the examples from the certificates (about 10 minutes;
 ```bash
 python3 -B build/make_tables.py
 ```
+
+### With standard polytope software, without Lean
+
+[`verify/standard_tools/`](verify/standard_tools/) repeats the checks of the
+polytopes and the two prismatoids with lrs, cdd and polymake. These
+programs were not written for this paper, and the directory uses none of the
+checkers above. It was added in commit [`1dd69e3`](https://github.com/valenvenk/solved-problems/commit/1dd69e31e9ae483fcff86447be2b5d09d80cbadf) on 3 December 2026. The
+command below uses lrs for the two polytopes of Appendix A and for the
+second 14-dimensional polytope, and polymake for the two prismatoids.
+Install lrs and polymake and run it from this folder with Python (about three
+minutes):
+
+```bash
+python3 -B verify/standard_tools/run.py
+```
+
+The last line must be `ALL 35 CHECKS PASSED`. The runner prints it only if
+each of the 11 commands that it starts ended without an error and all 35
+lines of the five reports are the expected lines. (In the line with the
+pairs by distance, it checks the numbers at distance 1 and at the diameter.)
+A program that is missing is a failure.
+The [README](verify/standard_tools/README.md) of the directory has the commands
+for cdd and for polymake on the polytopes, and it says what is checked, why
+the numbers prove the claim, and what a reader trusts.
 
 ## Lean formalization
 

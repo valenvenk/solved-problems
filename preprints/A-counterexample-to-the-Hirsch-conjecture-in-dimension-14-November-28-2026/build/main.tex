@@ -31,7 +31,11 @@
 \newcommand{\Qtw}{Q_{20}}
 \newcommand{\Pfif}{P_{15}}
 % The date of this edition. It is printed under the author's name, not in a footnote.
-\newcommand{\paperdate}{29 November 2026}
+\newcommand{\paperdate}{3 December 2026}
+% The public commit that added verify/standard_tools/, and its date in Pacific time.
+% Full commit: 1dd69e31e9ae483fcff86447be2b5d09d80cbadf
+\newcommand{\ToolsPublicCommit}{\texttt{1dd69e3}}
+\newcommand{\ToolsPublicDate}{3 December 2026}
 % One command and the lines that it prints (Section "Verification" and Appendix B; tables/commands.tex).
 \newcommand{\cmd}[1]{\par\smallskip\noindent\texttt{\$ #1}\par}
 \newcommand{\out}[1]{{\leftskip1.5em\noindent\texttt{#1}\par}}
@@ -698,6 +702,36 @@ program also prints the counts of Remark~\ref{rem:walks}. For its lower
 bound alone, \texttt{check\_pole\_walks.py} follows only edges that increase
 the number of tight rows shared with the far pole.
 
+\medskip\noindent\textbf{Standard software.} The directory
+\texttt{verify/standard\_tools/} (commit \ToolsPublicCommit, \ToolsPublicDate)
+repeats the checks of the polytopes with programs that were not written for
+this paper, and without Lean. It gives the inequalities of Appendix~A to
+\texttt{lrs}~\cite{lrs} and to \texttt{scdd\_gmp} of
+\texttt{cddlib}~\cite{cdd}, which enumerate vertices in rational arithmetic by
+reverse search and by the double description method~\cite{polymake-hulls}.
+In dimension $d=14$ for $P$ and $d=15$ for $\Pfif$, both programs list
+points only, with no ray and no line, and the same family of tight sets. A
+short script checks every listed point against the inequalities in exact
+integers: each point lies on exactly $d$ of the hyperplanes, the ones that
+the program lists, and no two points lie on the same $d$. Each $d-1$ of
+them are tight at exactly one other listed point. So the $d$ tight rows are
+independent, and by the argument above the listed points are all the
+vertices, whichever program listed them. The script joins these pairs,
+checks that they are the neighbours that \texttt{scdd\_gmp} lists, and runs
+a breadth-first search from every vertex. The graphs of $P$
+and $\Pfif$ have $\FourteenVertices$ and $\FifteenVertices$ vertices,
+$\FourteenEdges$ and $\FifteenEdges$ edges, and diameters $\FourteenDiameter$
+and $\FifteenDiameter$, attained by two pairs and by one pair. With
+\texttt{lrs}, the script also gives $\FourteenSecondVertices$ vertices and
+diameter~$15$, attained by one pair, for the second $14$-polytope of
+Section~\ref{sec:polytope}. With vertices from the Parma
+Polyhedra Library~\cite{ppl}, \texttt{polymake}~\cite{polymake} finds $P$ and
+$\Pfif$ bounded, full-dimensional and simple, with $28$ and $30$ facets, the
+same numbers of vertices and edges, and the same graph diameters. For $Q$
+and $\Qtw$ it gives $\NineteenFacets$ and $\TwentyFacets$ facets, and a
+breadth-first search between the two bases in its dual graph gives
+width~$6$.
+
 \medskip\noindent\textbf{Formal verification.}
 Allamigeon, Canu and Strub previously verified bounded counterexamples of
 dimensions 20 and 23 in Coq~\cite{acs}. For the two polytopes in
@@ -925,6 +959,28 @@ runs these programs again, also on every single deletion and rounding of
 Remarks~\ref{rem:nineteen} and~\ref{rem:twenty} and on every lifting step
 of Tables~\ref{tab:lifts} and~\ref{tab:lifts20}. It takes about ten minutes
 and must leave \texttt{build/tables/} unchanged.
+
+\smallskip\noindent
+With \texttt{lrs} and \texttt{polymake} installed, the following Python
+command checks $P$, $\Pfif$ and the second $14$-polytope with \texttt{lrs}, and both
+prismatoids with \texttt{polymake}, in about three minutes. Each of the five
+reports has seven lines, and each line is one check. The lines carry the
+numbers of vertices, edges and facets and the diameters of the three
+polytopes, and the numbers of facets and the width of both prismatoids. The
+command ends with the two lines below only if all $35$ checks pass. With
+\texttt{scdd\_gmp} installed too, the argument \texttt{all} adds a check of
+$P$ and $\Pfif$ with \texttt{scdd\_gmp} and one with \texttt{polymake},
+which gives the distance between the two poles. For the graph diameter from
+\texttt{polymake} itself, run \texttt{polytope.pl} with the argument
+\texttt{diameter}. The file \texttt{README.md} of the directory
+\texttt{verify/standard\_tools/} has the commands, the versions and the
+times.
+
+{\footnotesize\raggedright\frenchspacing
+\cmd{python3 -B verify/standard\_tools/run.py}
+\out{checks passed: 35 of 35}
+\out{ALL 35 CHECKS PASSED}
+}
 
 \smallskip\noindent
 From the \texttt{lean/} directory run the following command with Python,
