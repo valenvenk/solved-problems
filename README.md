@@ -11,11 +11,12 @@ human referee report. [How the results were produced](#how-the-results-were-prod
 ## Navigating the collection
 
 Each result has a folder in [`preprints/`](preprints/). The name of a folder
-is the title of the paper and its date.
+is the title of the paper, or of the result if it has no paper, and its date.
 
 | Result | What is claimed | Evidence | Lean |
 | :--- | :--- | :--- | :---: |
 | [A counterexample to the Hirsch conjecture in dimension 14](preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026/) | A simple polytope of dimension 14 with 28 facets in which two vertices are 15 edges apart. The Hirsch bound is 14. The same paper has a polytope of dimension 15 with 30 facets in which two vertices are 16 edges apart. | Three checks of each pole distance, an all-pairs diameter computation for each polytope, and four width checks for each starting prismatoid | ✅ for both inequality polytopes, 🟡 for the two prismatoid theorems |
+| [A second counterexample to the Hirsch conjecture in dimension 14, by wedges](preprints/A-second-counterexample-to-the-Hirsch-conjecture-in-dimension-14-by-wedges-December-3-2026/) | A simple 5-polytope with 19 facets in which two vertices have no non-revisiting path. Nine wedges of it give a simple polytope of dimension 14 with 28 facets and 25,472 vertices in which two vertices are 15 edges apart. Not a new dimension, and there is no paper. | Two exact checkers from the 19 points, and a third program with no shared code on the polar of the 14-polytope | ⬜ |
 
 **This is not a solution of the Hirsch conjecture.** Santos disproved the
 conjecture for bounded polytopes in 2010, in dimension 43. The result here
@@ -40,7 +41,7 @@ the vertex and facet counts (19 and 175, 20 and 190), identifies both bases
 and proves width 6. These are separate statements covering parts of
 Theorems 1 and 5. The proofs use only the three standard axioms.
 
-A folder contains:
+A folder of a paper contains:
 
 | Path | Content |
 | :--- | :--- |
