@@ -3,7 +3,7 @@
 This repository holds results on open mathematical problems. Each result
 comes with what a reader needs to check it: a paper, the certificate (the
 object that proves the claim), programs that check the certificate in exact
-arithmetic, and Lean files.
+arithmetic and, where the table says so, Lean files.
 
 The repository owner directed the work. The project records no external
 human referee report. [How the results were produced](#how-the-results-were-produced)
@@ -11,28 +11,28 @@ human referee report. [How the results were produced](#how-the-results-were-prod
 ## Navigating the collection
 
 Each result has a folder in [`preprints/`](preprints/). The name of a folder
-is the title of the paper, or of the result if it has no paper, and its date.
+is the title of the paper and its date.
 
 | Result | What is claimed | Evidence | Lean |
 | :--- | :--- | :--- | :---: |
+| [A counterexample to the Hirsch conjecture in dimension 13](preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-13-December-3-2026/) | A simple polytope of dimension 13 with 26 facets in which two vertices are 14 edges apart. The Hirsch bound is 13. It is the result of eight wedges of a simple 5-polytope with 18 facets in which two vertices have no non-revisiting path. The same short paper has a second polytope of dimension 14 with 28 facets, from nine wedges, in which two vertices are 15 edges apart. | Two exact checkers that start from the point sets, a third program with no shared code on the polars, and lrs on the 26 inequalities | ⬜ |
 | [A counterexample to the Hirsch conjecture in dimension 14](preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-14-November-28-2026/) | A simple polytope of dimension 14 with 28 facets in which two vertices are 15 edges apart. The Hirsch bound is 14. The same paper has a polytope of dimension 15 with 30 facets in which two vertices are 16 edges apart. | Three checks of each pole distance, an all-pairs diameter computation for each polytope, and four width checks for each starting prismatoid | ✅ for both inequality polytopes, 🟡 for the two prismatoid theorems |
-| [A second counterexample to the Hirsch conjecture in dimension 14, by wedges](preprints/A-second-counterexample-to-the-Hirsch-conjecture-in-dimension-14-by-wedges-December-3-2026/) | A simple 5-polytope with 19 facets in which two vertices have no non-revisiting path. Nine wedges of it give a simple polytope of dimension 14 with 28 facets and 25,472 vertices in which two vertices are 15 edges apart. Not a new dimension, and there is no paper. | Two exact checkers from the 19 points, and a third program with no shared code on the polar of the 14-polytope | ⬜ |
 
 **This is not a solution of the Hirsch conjecture.** Santos disproved the
-conjecture for bounded polytopes in 2010, in dimension 43. The result here
-is a smaller bounded counterexample. Among earlier
+conjecture for bounded polytopes in 2010, in dimension 43. The results here
+are smaller bounded counterexamples. Among earlier
 bounded examples, the literature searches of 26 and 28 November 2026 found
 a full coordinate table for the polar of a dimension-20 example. A 2025
 paper gives a 24-vertex starting prismatoid implying dimension 19. The
 searches found no lower dimension in either category.
 
-The paper treats dimension 14 and dimension 15 together. It replaces the
+The paper on dimension 14 treats dimension 14 and dimension 15 together. It replaces the
 [edition of 27 November 2026](https://github.com/valenvenk/solved-problems/tree/fd043e302d1e8742900bd24dfad5c7e69a4d0007/preprints/A-counterexample-to-the-Hirsch-conjecture-in-dimension-15-November-27-2026),
 which treated dimension 15 alone. That archive also has a second
 construction in dimension 15 and an earlier Lean proof in a graph of row
 exchanges, which this paper leaves out.
 
-For the two bounded polytopes, Lean proves that every printed inequality
+For the two bounded polytopes of that paper, Lean proves that every printed inequality
 defines a distinct, necessary facet. It counts all vertices and edges.
 The pole distances and exact diameters are 15 and 16, respectively.
 Exactly two unordered pairs attain 15 in dimension 14, and only the poles
@@ -41,7 +41,7 @@ the vertex and facet counts (19 and 175, 20 and 190), identifies both bases
 and proves width 6. These are separate statements covering parts of
 Theorems 1 and 5. The proofs use only the three standard axioms.
 
-A folder of a paper contains:
+A folder contains:
 
 | Path | Content |
 | :--- | :--- |
@@ -52,6 +52,9 @@ A folder of a paper contains:
 | `verify/` | The exact checkers (Python standard library) |
 | `lean/` | The Lean proofs and inputs, the verification command, the axiom audit and the statements and definitions |
 | `search/`, `sources/` | Other programs that the paper names, and published examples that they read |
+
+The folder of the paper on dimension 13 has `README.md`, `paper.pdf`,
+`build/`, `certs/` and `verify/` only. It has no Lean files.
 
 ## How the results were produced
 
