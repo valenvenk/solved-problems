@@ -191,8 +191,11 @@ macro("EighteenCloseB", relative_distance(p18, 1, 12))
 
 # The explicit inequality file of the 13-polytope.
 argv = [VERIFY / "verify_inequalities.py", CERTS / "wedge13.json", "--same-as", cert18, "--wedge", ",".join(map(str, e18)),
-        "--expect-vertices", 11968, "--expect-distance", 14]
-record("The file of the 26 inequalities is the wedge polytope of Theorem~\\ref{thm:thirteen}", argv, run(*argv), lambda ls: ls[-1:])
+        "--affine", "--expect-vertices", 11968, "--expect-distance", 14]
+lines = run(*argv)
+assert lines[-3].endswith("the same vertices as sets of tight rows and the same poles: True"), lines[-3]
+assert lines[-2] == "affinely equivalent to that wedge with matching rows: True", lines[-2]
+record("The file of the 26 inequalities is the wedge polytope of Theorem~\\ref{thm:thirteen}", argv, lines, lambda ls: ls[-3:])
 
 # The input file for lrs has the same 26 inequalities, row for row: "b -a" means b - a . z >= 0.
 wedge13 = json.loads((CERTS / "wedge13.json").read_text())
@@ -208,13 +211,15 @@ if shutil.which("lrs"):
         done = subprocess.run(["lrs", str(CERTS / "polytope13.ine"), str(ext)], capture_output=True, text=True)
         if done.returncode != 0:
             raise SystemExit("lrs failed\n" + done.stdout + done.stderr)
-        lines = run(VERIFY / "lrs_distance.py", ext, CERTS / "wedge13.json")
-    assert lines[-1].startswith("lrs: 11968 vertices, 0 rays, 11968 bases; every vertex on exactly 13 of the 26 inequalities; "
-                                "77792 edges; distance between the poles 14;"), lines[-1]
+        lines = run(VERIFY / "lrs_distance.py", ext, CERTS / "wedge13.json", "--expect-vertices", 11968, "--expect-distance", 14)
+    assert len(lines) == 2 and lines[0].startswith("the list of lrs: 11968 points;") and \
+        "all 26 rows are tight somewhere; 77792 edges; distance between the poles 14;" in lines[0], lines
+    assert lines[1] == "ACCEPT dimension 13, 26 facets, two vertices at distance 14 > 13", lines[1]
     listing.append("\\cmdhead{The same 26 inequalities with \\texttt{lrs}}")
     listing.append("\\cmd{" + tex("lrs certs/polytope13.ine polytope13.ext") + "}")
-    listing.append("\\cmd{" + tex("python3 verify/lrs_distance.py polytope13.ext certs/wedge13.json") + "}")
-    listing.append("\\out{" + tex(lines[-1]) + "}")
+    listing.append("\\cmd{" + tex("python3 verify/lrs_distance.py polytope13.ext certs/wedge13.json --expect-vertices 11968 --expect-distance 14") + "}")
+    for line in lines:
+        listing.append("\\out{" + tex(line) + "}")
 else:
     old = (OUT / "commands.tex").read_text() if (OUT / "commands.tex").exists() else ""
     block = re.search(r"\\cmdhead\{The same 26 inequalities with .*?(?=\\cmdhead|\Z)", old, flags=re.S)

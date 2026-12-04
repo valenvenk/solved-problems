@@ -13,12 +13,15 @@
 \cmd{python3 verify/verify\_polytope15.py certs/polar13\_exact.txt --control-width 14}
 \out{CONTROL dimension 13, 26 vertices, 11968 facets, width 14}
 \cmdhead{The file of the 26 inequalities is the wedge polytope of Theorem~\ref{thm:thirteen}}
-\cmd{python3 verify/verify\_inequalities.py certs/wedge13.json --same-as certs/zero18.json --wedge 10,11,12,13,14,15,16,17 --expect-vertices 11968 --expect-distance 14}
+\cmd{python3 verify/verify\_inequalities.py certs/wedge13.json --same-as certs/zero18.json --wedge 10,11,12,13,14,15,16,17 --affine --expect-vertices 11968 --expect-distance 14}
+\out{the wedge of zero18.json over [10, 11, 12, 13, 14, 15, 16, 17] built here: vertices 11968, edges 77792, distance 14; the same vertices as sets of tight rows and the same poles: True}
+\out{affinely equivalent to that wedge with matching rows: True}
 \out{ACCEPT dimension 13, 26 facets, two vertices at distance 14 > 13}
 \cmdhead{The same 26 inequalities with \texttt{lrs}}
 \cmd{lrs certs/polytope13.ine polytope13.ext}
-\cmd{python3 verify/lrs\_distance.py polytope13.ext certs/wedge13.json}
-\out{lrs: 11968 vertices, 0 rays, 11968 bases; every vertex on exactly 13 of the 26 inequalities; 77792 edges; distance between the poles 14; Hirsch bound 13; eccentricity of the start pole 14}
+\cmd{python3 verify/lrs\_distance.py polytope13.ext certs/wedge13.json --expect-vertices 11968 --expect-distance 14}
+\out{the list of lrs: 11968 points; every point satisfies the 26 inequalities and lies on exactly 13 of them; for each tight row, exactly one neighbour releases that row while keeping the others tight; so the list is the whole vertex set of a bounded simple polytope; all 26 rows are tight somewhere; 77792 edges; distance between the poles 14; Hirsch bound 13; eccentricity of the start pole 14}
+\out{ACCEPT dimension 13, 26 facets, two vertices at distance 14 > 13}
 \cmdhead{Theorem~\ref{thm:fourteen}: the 19 points and the polytope of dimension 14}
 \cmd{python3 verify/verify\_nonrevisiting.py certs/zero19.json --expect-facets 212 --expect-ridges 530 --expect-states 2872}
 \out{ACCEPT 19 points, 212 simplex facets, 530 ridges; the facets [0, 3, 5, 6, 7] and [13, 14, 16, 17, 18] are disjoint and no non-revisiting path joins them (2872 reachable states)}

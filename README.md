@@ -11,7 +11,8 @@ human referee report. [How the results were produced](#how-the-results-were-prod
 ## Navigating the collection
 
 Each result has a folder in [`preprints/`](preprints/). The name of a folder
-is the title of the paper and its date.
+is the title of the paper and the date of its first edition. The folder's
+`README.md` gives the date of the current edition.
 
 | Result | What is claimed | Evidence | Lean |
 | :--- | :--- | :--- | :---: |
@@ -87,7 +88,7 @@ The folder of a result gives the exact commands. The checkers need Python
 - 🟢 A Lean file proves the whole claim but trusts the Lean compiler
   (`native_decide`).
 - 🟡 Lean proves a stated part of the claim. The folder says which part.
-- ⬜ No Lean proof that compiles.
+- ⬜ No Lean proof is included in the folder.
 
 The Python checkers and Lean are separate judges with different methods.
 

@@ -1,55 +1,56 @@
 #!/usr/bin/env python3
-"""The graph distance between the two poles of the 13-polytope, from the output of lrs.
+"""The distance between the two poles of the polytope of an inequality file, from the output of lrs.
 
-usage: lrs_distance.py LRS_OUTPUT.ext WEDGE.json
-LRS_OUTPUT: the output of `lrs` on the 26 inequalities with the option `printcobasis 1` (for every vertex the
-line "V#... facets i1 ... i13 ...": the inequalities that are tight there, numbered from 1). WEDGE.json names the
-tight rows of the two poles (numbered from 0). For a simple polytope two vertices are adjacent iff they share all
-but one of their tight inequalities. Prints the number of vertices and edges and the distance.
-Standard library only; the vertex enumeration is lrs's (lrslib, David Avis), not ours.
+usage: lrs_distance.py LRS_OUTPUT.ext[.gz] WEDGE.json [--expect-vertices N] [--expect-distance N]
+
+LRS_OUTPUT: the output of `lrs` on the inequalities of WEDGE.json (the .ine file next to the inequality file
+has them). Only the list of points between "begin" and "end" is read; the rest of the transcript (name,
+comments, records, totals) is ignored and not validated. The list is not trusted: lrs_read.py checks in exact
+arithmetic that every point satisfies the inequalities of WEDGE.json and lies on exactly d of them, that no two
+points have the same tight rows, and that every point has d neighbours in the list. For each tight row, exactly
+one neighbour releases that row while keeping the others tight. Then the list is the whole vertex set of a
+bounded simple polytope (lrs_read.py has the argument). Exit code 0 only if all of that holds, the expected numbers
+(if given) are the computed ones, and the distance between the poles exceeds the Hirsch bound m - d. Standard
+library only; the vertex enumeration is lrs's (lrslib, David Avis).
 """
-import json
-import re
+import argparse
 import sys
-from collections import defaultdict, deque
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lrs_read   # noqa: E402
 
 
 def main():
-    text = open(sys.argv[1]).read()
-    w = json.load(open(sys.argv[2]))
-    d = len(w['lhs'][0])
-    verts = []
-    for m in re.finditer(r'^V#\d+ .*?facets((?:\s+\d+)+)\s+I#', text, re.M):
-        verts.append(frozenset(int(x) - 1 for x in m.group(1).split()))
-    tot = re.search(r'\*Totals: vertices=(\d+) rays=(\d+) bases=(\d+)', text)
-    assert tot, 'no totals line'
-    nv, nr, nb = map(int, tot.groups())
-    assert len(verts) == nv == nb and nr == 0, (len(verts), nv, nr, nb)
-    assert all(len(v) == d for v in verts) and len(set(verts)) == len(verts), 'a vertex is not on exactly d facets'
-    rid = defaultdict(list)
-    for v in verts:
-        for x in v:
-            rid[v - {x}].append(v)
-    assert all(len(g) <= 2 for g in rid.values())
-    adj = defaultdict(list)
-    edges = 0
-    for g in rid.values():
-        if len(g) == 2:
-            adj[g[0]].append(g[1]); adj[g[1]].append(g[0]); edges += 1
-    assert all(len(adj[v]) == d for v in verts), 'a vertex does not have d neighbours'
-    a, b = frozenset(w['start_rows']), frozenset(w['target_rows'])
-    assert a in adj and b in adj and not a & b, 'the poles are not vertices without a common facet'
-    dist = {a: 0}; q = deque([a])
-    while q:
-        v = q.popleft()
-        for u in adj[v]:
-            if u not in dist:
-                dist[u] = dist[v] + 1; q.append(u)
-    assert len(dist) == len(verts), 'the graph is not connected'
-    n = len(w['lhs'])
-    print(f'lrs: {nv} vertices, {nr} rays, {nb} bases; every vertex on exactly {d} of the {n} inequalities; {edges} edges; '
-          f'distance between the poles {dist[b]}; Hirsch bound {n - d}; eccentricity of the start pole {max(dist.values())}')
-    return 0 if dist[b] > n - d else 1
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('ext'); ap.add_argument('system')
+    ap.add_argument('--expect-vertices', type=int); ap.add_argument('--expect-distance', type=int)
+    args = ap.parse_args()
+    try:
+        M, b, verts, adj, start, target = lrs_read.load(args.ext, args.system)
+    except lrs_read.LrsError as e:
+        print(f'REJECT: {e}')
+        return 1
+    m, d = len(M), len(M[0])
+    dist = lrs_read.bfs(adj, start)
+    edges = sum(len(a) for a in adj.values()) // 2
+    used = set().union(*verts)
+    if len(used) != m:
+        print('REJECT: a row is tight at no vertex')
+        return 1
+    print(f'the list of lrs: {len(verts)} points; every point satisfies the {m} inequalities and lies on exactly {d} of them; '
+          f'for each tight row, exactly one neighbour releases that row while keeping the others tight; so the list is the '
+          f'whole vertex set of a bounded simple polytope; all {m} rows are tight somewhere; {edges} edges; distance between '
+          f'the poles {dist[target]}; Hirsch bound {m - d}; eccentricity of the start pole {max(dist.values())}')
+    for name, want, have in (('vertices', args.expect_vertices, len(verts)), ('distance', args.expect_distance, dist[target])):
+        if want is not None and want != have:
+            print(f'REJECT: {name} {have}, expected {want}')
+            return 1
+    if dist[target] > m - d:
+        print(f'ACCEPT dimension {d}, {m} facets, two vertices at distance {dist[target]} > {m - d}')
+        return 0
+    print(f'REJECT: distance {dist[target]}, bound {m - d}')
+    return 1
 
 
 if __name__ == '__main__':

@@ -22,7 +22,7 @@
 \newcommand{\paperauthor}{Valen Venkatesh}
 \newcommand{\repourl}{\url{https://github.com/valenvenk/solved-problems}}
 % The date of this edition. It is printed under the author's name, not in a footnote.
-\newcommand{\paperdate}{3 December 2026}
+\newcommand{\paperdate}{4 December 2026}
 % One command and the lines that it prints (tables/commands.tex).
 \newcommand{\cmd}[1]{\par\smallskip\noindent\texttt{\$ #1}\par}
 \newcommand{\out}[1]{{\leftskip1.5em\noindent\texttt{#1}\par}}
@@ -50,8 +50,9 @@ We give a bounded counterexample to the Hirsch conjecture in dimension 13:
 a simple polytope with 26 facets and $\ThirteenVertices$ vertices in which
 two vertices are $\ThirteenDistance$ edges apart. It is the result of eight
 wedges of a simple 5-polytope with 18 facets in which two vertices are
-joined by no non-revisiting path. The polar of that 5-polytope is the
-convex hull of 18 integer points, which we print. The same construction,
+joined by no non-revisiting path. Up to a translation, the polar of that
+5-polytope is the convex hull of 18 integer points, which we print. The
+same construction,
 with nine wedges of a simple 5-polytope with 19 facets, gives a second
 counterexample in dimension 14. Short programs check every claim in exact
 arithmetic. They measure the two distances directly.
@@ -181,8 +182,13 @@ inequalities and measure the distance.
 \section{Verification}\label{sec:verification}
 
 The proof of both theorems is a computation in exact integer and rational
-arithmetic. The programs use only the Python standard library and share no
-code with the programs that found the points.
+arithmetic. The checking programs use only the Python standard library and
+import no search code. In the other direction there is shared code. To
+check candidates, both searches used hull routines of the polar checker
+\texttt{verify\_polytope15.py}. The search for the 18 points also used
+\texttt{rlib.py} for exact linear algebra, facets and non-revisiting
+walks, and it ran the polar checker. Its replay used the pivot routines
+of \texttt{vertenum.py}.
 
 \emph{Parts (1) and (2).} For each of the $\EighteenSubsets$ sets of five
 of the 18 points (for 19 points: $\NineteenSubsets$), the program
@@ -218,19 +224,26 @@ are:
 }
 
 \smallskip
-\emph{Other checks.} For each $W$ the folder has a list of points that
-was computed as the vertex set of the polar of $W$. A third program,
+\emph{Other checks.} For each $W$ the folder has a list of points: the
+vertices of the polar of $W$ about the midpoint of $u^*$ and $v^*$. In
+dimension 13 the last eight polar coordinates are divided by 9. In
+dimension 14 the coordinates use an affine frame of 15 polar vertices.
+A third program,
 \texttt{verify\_polytope15.py} from~\cite{dimension14}, shares no code
 with the two above. It enumerates the facets of the convex hull of these
 points and measures the distance between the two facets that correspond to
 $u^*$ and $v^*$. It finds $\ThirteenVertices$ facets and distance
 $\ThirteenDistance$, and $\FourteenVertices$ facets and distance
 $\FourteenDistance$. For dimension 13 the folder also has the 26
-inequalities as a file. A program checks that this file describes $W$, and
-the vertex enumeration program \texttt{lrs}~\cite{lrs} finds
-$\ThirteenVertices$ vertices and no ray from it. With one wedge fewer, the same programs find a distance that equals the
-bound ($\ThirteenFewerDistance$ and $\FourteenFewerDistance$), as they
-must. Appendix~\ref{app:commands} lists all commands. The files are in the
+inequalities as a file. A program checks that this file describes $W$:
+it has the vertices of $W$ as sets of tight inequalities, and an exact test
+shows that it is an affine image of $W$ with matching inequalities. The
+vertex enumeration program \texttt{lrs}~\cite{lrs} finds
+$\ThirteenVertices$ vertices and no ray from the file. A program checks
+each of these vertices against the inequalities, checks that the list is
+complete, and measures the distance again. With one wedge fewer, \texttt{verify\_wedges.py} finds the distances
+$\ThirteenFewerDistance$ and $\FourteenFewerDistance$, which equal the two
+bounds. Appendix~\ref{app:commands} lists all commands. The files are in the
 folder of this paper at \repourl.
 
 \section{Remarks}
@@ -251,8 +264,7 @@ $p_0$ that was moved away. The two are still close: their largest
 coordinate difference is less than $\EighteenCloseA$ of the largest
 coordinate. For $p_1$ and $p_{12}$ this ratio is less than
 $\EighteenCloseB$. The checks are exact, so the theorem does not depend on
-any tolerance. We do not know if the 18 points can be moved far apart
-without a change of the facets.
+any tolerance.
 \end{remark}
 
 \begin{remark}[What is not claimed]
@@ -269,10 +281,8 @@ found no counterexample below dimension 19 in work by other authors. On
 3~December 2026 we searched arXiv again for ``Hirsch conjecture'' (48
 records) and for ``prismatoid'' (18 records). We read all titles and the
 abstracts of the seven records of 2026. None of these seven reports a
-counterexample to the Hirsch conjecture for polytopes. We did not search
-further for an earlier simple 5-polytope with 18 or 19 facets and two
-vertices without a non-revisiting path, and we make no claim of priority
-for parts~(1) and~(2). Earlier work may have been missed.
+counterexample to the Hirsch conjecture for polytopes. We make no claim of
+priority for parts~(1) and~(2). Earlier work may have been missed.
 \end{remark}
 
 \begin{table}[ht]
