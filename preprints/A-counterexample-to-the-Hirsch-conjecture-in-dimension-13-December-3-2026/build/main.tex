@@ -1,0 +1,323 @@
+% A counterexample to the Hirsch conjecture in dimension 13, and a second one in dimension 14, by wedges.
+% A short note. Tables, computed numbers and the command listing: make_tables.py writes the files in tables/.
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+% Links to web pages are dark blue, so that a reader sees them; references and citations stay black.
+\usepackage[colorlinks]{hyperref}
+\definecolor{linkblue}{rgb}{0.1,0.2,0.55}
+\hypersetup{linkcolor=black, citecolor=black, urlcolor=linkblue}
+\usepackage[margin=1.15in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\input{tables/numbers.tex}
+% The first commits of the two results to the public repository, and their dates.
+\input{public_commit.tex}
+% The author and the repository.
+\newcommand{\paperauthor}{Valen Venkatesh}
+\newcommand{\repourl}{\url{https://github.com/valenvenk/solved-problems}}
+% The date of this edition. It is printed under the author's name, not in a footnote.
+\newcommand{\paperdate}{3 December 2026}
+% One command and the lines that it prints (tables/commands.tex).
+\newcommand{\cmd}[1]{\par\smallskip\noindent\texttt{\$ #1}\par}
+\newcommand{\out}[1]{{\leftskip1.5em\noindent\texttt{#1}\par}}
+\newcommand{\cmdhead}[1]{\par\medskip\noindent{\normalfont\itshape #1}\par}
+
+\title{A counterexample to the Hirsch conjecture in dimension 13}
+\author[]{\paperauthor}% the empty option: the page headers carry the title, not the name
+\email{valen@venkyh.com}
+\date{}
+\makeatletter
+\apptocmd{\@setauthors}{\par\vspace{4pt}{\centering\footnotesize\paperdate\par}}{}{}
+% In typewriter type an underscore is the character of the font, so that a reader can copy a command or a
+% file name from the PDF (the default is a drawn rule, which is lost in a copy).
+\let\ruleunderscore\_
+\renewcommand{\_}{\ifdim\fontdimen3\font=0pt \char95 \else\ruleunderscore\fi}
+\makeatother
+\hypersetup{pdftitle={A counterexample to the Hirsch conjecture in dimension 13},
+  pdfauthor={\paperauthor}}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+We give a bounded counterexample to the Hirsch conjecture in dimension 13:
+a simple polytope with 26 facets and $\ThirteenVertices$ vertices in which
+two vertices are $\ThirteenDistance$ edges apart. It is the result of eight
+wedges of a simple 5-polytope with 18 facets in which two vertices are
+joined by no non-revisiting path. The polar of that 5-polytope is the
+convex hull of 18 integer points, which we print. The same construction,
+with nine wedges of a simple 5-polytope with 19 facets, gives a second
+counterexample in dimension 14. Short programs check every claim in exact
+arithmetic. They measure the two distances directly.
+\end{abstract}
+
+\maketitle
+
+\begin{quote}\small
+\textbf{Statement of provenance.}
+Valen Venkatesh directed this work, provided the compute, and chose to
+publish this paper and its verification files. The proofs came out of an
+AI-assisted workflow that he designed, in which Claude \mbox{Fable~5.2}
+(Anthropic, in Claude Code) and \mbox{GPT-6.2} Astra (OpenAI, in Codex)
+worked together. The two models also wrote the search programs and the
+exact checkers and did the literature searches, and each checked what the
+other had produced. The first draft of this paper was written by an LLM.
+
+Appendix~\ref{app:commands} gives commands to reproduce the computations
+used to verify the stated results.
+
+% The commits and the dates come from public_commit.tex. The dates are those of the commits, in Pacific time.
+The dimension-14 result of this paper was first published on GitHub, at
+\repourl, in commit \WedgeFourteenPublicCommit{} on
+\WedgeFourteenPublicDate. The dimension-13 result was first published there
+in commit \ThirteenPublicCommit{} on \ThirteenPublicDate.
+This is an unrefereed proof.
+\end{quote}
+
+\section{The result}
+
+The Hirsch conjecture said that the graph of a $d$-dimensional polytope
+with $n$ facets has diameter at most $n-d$. Santos disproved it in 2010
+with a polytope of dimension 43~\cite{santos}. The smallest dimension of a
+counterexample in earlier work that we know is 14~\cite{dimension14}. In
+work by other authors it is 19: \'Swirszcz et al.\ give a prismatoid that
+yields that dimension~\cite[Section~4.1 and Appendix~A.13]{hopper}. This
+note gives a counterexample in dimension 13. We know no earlier
+counterexample in dimension 13 or below; Remark~\ref{rem:literature} says
+what was searched.
+
+The construction is the one of Klee and Walkup~\cite{klee-walkup}. A
+polytope is \emph{simple} if every vertex lies on exactly as many facets as
+the dimension. A path in the graph of a polytope is \emph{non-revisiting}
+if it never returns to a facet that it has left.
+
+Let $p_0,\dots,p_{m-1}$ be rational points whose convex hull $Q$ is a
+simplicial 5-polytope with $m$ vertices. Let $c$ be their centroid and
+$h_i=p_i-c$. The polytope
+\[
+P=\{x\in\mathbb{R}^5 : h_i\cdot x\le 1 \text{ for } i=0,\dots,m-1\}
+\]
+is the polar of $Q-c$. It is a simple 5-polytope with $m$ facets
+$F_i=\{x\in P: h_i\cdot x=1\}$. A facet of $Q$ with vertices $p_i$,
+$i\in S$, corresponds to the vertex of $P$ on the five facets $F_i$,
+$i\in S$. The \emph{wedge} of $P$ over the facet $F_f$ is the set of all
+$(x,t)$ with $x\in P$ and $0\le t\le 1-h_f\cdot x$. For a set $E$ of labels
+we write
+\[
+W_E(P)=\bigl\{(x,t)\in\mathbb{R}^5\times\mathbb{R}^E :
+h_i\cdot x\le 1\ (i\notin E),\quad h_f\cdot x+t_f\le 1,\ \ t_f\ge 0\ (f\in E)\bigr\}
+\]
+for the result of the wedges over all $F_f$, $f\in E$. It has dimension
+$5+|E|$ and is given by $m+|E|$ inequalities.
+
+\begin{theorem}\label{thm:thirteen}
+Let $p_0,\dots,p_{17}$ be the integer points of Table~\ref{tab:points18} and
+\[
+S=\{\EighteenStart\},\qquad T=\{\EighteenTarget\},\qquad E=\{\EighteenFree\}.
+\]
+\begin{enumerate}
+\item The convex hull $Q$ of the points is a simplicial 5-polytope with
+$\EighteenPoints$ vertices, $\EighteenFacets$ facets and $\EighteenRidges$
+ridges, and $S$ and $T$ are the label sets of two of its facets. So $P$ is
+a simple 5-polytope with 18 facets and $\EighteenFacets$ vertices, and the
+vertices $u$ and $v$ of $P$ that correspond to $S$ and $T$ share no facet.
+\item No non-revisiting path of $P$ joins $u$ and $v$.
+\item $W=W_E(P)$ is a simple polytope of dimension $\ThirteenDimension$ with
+$\ThirteenRows$ facets, $\ThirteenVertices$ vertices and $\ThirteenEdges$
+edges. Let $u^*$ be its vertex with $h_i\cdot x=1$ for $i\in S$ and $t_f=0$
+for $f\in E$, and $v^*$ its vertex with $h_i\cdot x=1$ for $i\in T$ and
+$h_f\cdot x+t_f=1$ for $f\in E$. The distance between $u^*$ and $v^*$ in
+the graph of $W$ is $\ThirteenDistance$. The Hirsch bound is
+$\ThirteenRows-\ThirteenDimension=\ThirteenBound$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:fourteen}
+Let $p_0,\dots,p_{18}$ be the rational points of Table~\ref{tab:points19} and
+\[
+S=\{\NineteenStart\},\qquad T=\{\NineteenTarget\},\qquad E=\{\NineteenFree\}.
+\]
+\begin{enumerate}
+\item The convex hull $Q$ of the points is a simplicial 5-polytope with
+$\NineteenPoints$ vertices, $\NineteenFacets$ facets and $\NineteenRidges$
+ridges, and $S$ and $T$ are the label sets of two of its facets. So $P$ is
+a simple 5-polytope with 19 facets and $\NineteenFacets$ vertices, and the
+vertices $u$ and $v$ of $P$ that correspond to $S$ and $T$ share no facet.
+\item No non-revisiting path of $P$ joins $u$ and $v$.
+\item $W=W_E(P)$ is a simple polytope of dimension $\FourteenDimension$ with
+$\FourteenRows$ facets, $\FourteenVertices$ vertices and $\FourteenEdges$
+edges. With $u^*$ and $v^*$ as in Theorem~\ref{thm:thirteen}, the distance
+between $u^*$ and $v^*$ in the graph of $W$ is $\FourteenDistance$. The
+Hirsch bound is $\FourteenRows-\FourteenDimension=\FourteenBound$.
+\end{enumerate}
+\end{theorem}
+
+The polytope of Theorem~\ref{thm:fourteen} is not the 14-dimensional
+polytope of~\cite{dimension14}: that one has 27{,}968 vertices.
+
+\begin{remark}[Why wedges]\label{rem:wedges}
+Klee and Walkup proved that the Hirsch conjecture is equivalent to the
+statement that any two vertices of a simple polytope are joined by a
+non-revisiting path~\cite{klee-walkup}; see \cite[Theorems~3.4
+and~3.7]{kim-santos}. The step that we use is in the proof
+of~\cite[Theorem~3.4]{kim-santos}. If $u$ and $v$ have no non-revisiting
+path in $P$ and $F$ is a facet that contains neither, then the wedge over
+$F$ has two vertices above $u$ and $v$, one on each of the two facets that
+replace $F$, with no non-revisiting path. After the wedges over all such
+facets, the polytope has dimension $d$ and $2d$ facets, and the two
+vertices share no facet. A path of at most $d$ edges between two such
+vertices would enter a new facet at every step, so it would be
+non-revisiting. Hence the distance is at least $d+1$. Part~(3) of each
+theorem does not depend on this argument: the programs build the
+inequalities and measure the distance.
+\end{remark}
+
+\section{Verification}\label{sec:verification}
+
+The proof of both theorems is a computation in exact integer and rational
+arithmetic. The programs use only the Python standard library and share no
+code with the programs that found the points.
+
+\emph{Parts (1) and (2).} For each of the $\EighteenSubsets$ sets of five
+of the 18 points (for 19 points: $\NineteenSubsets$), the program
+\texttt{verify\_nonrevisiting.py} computes the hyperplane through the five
+points and the signs of the other points. A set is a facet if all other
+points lie strictly on one side. The program checks that no hyperplane of a
+facet holds a sixth point, that every point is in a facet, that every ridge
+is in exactly two facets and that the graph of the facets is connected.
+These facets then form the whole boundary of $Q$. A path of $P$ is a
+sequence of facets of $Q$ in which consecutive facets share four points. It
+is non-revisiting if and only if each step enters a label that the path has
+not seen before. So the program explores all pairs (current facet, set of
+labels seen) that can be reached from $S$: there are $\EighteenStates$ such
+states for the 18 points and $\NineteenStates$ for the 19 points, and none
+of them is at $T$.
+
+\emph{Part (3).} The program \texttt{verify\_wedges.py} repeats the check
+of $Q$, writes the inequalities of $W_E(P)$ with integer coefficients (it
+multiplies each $h_i$ by a common denominator, which rescales $x$), and
+enumerates the vertices from these inequalities alone by exact pivots,
+starting at $u^*$. It checks that no pivot is unbounded, that every vertex
+lies on exactly $\dim W$ inequalities, that every inequality is tight at
+some vertex and that the number of edges is $\dim W$ times the number of
+vertices, divided by two. A breadth-first search from $u^*$ gives the
+distance to $v^*$. No vertex is farther from $u^*$ than $v^*$ is. For
+Theorem~\ref{thm:thirteen} the command and the last lines of its output
+are:
+
+{\footnotesize\raggedright
+\cmd{python3 verify/verify\_wedges.py certs/zero18.json --wedge 10,11,12,13,14,15,16,17}
+\out{distance between the poles: 14; Hirsch bound (inequalities - dimension): 13; eccentricity of the start pole: 14}
+\out{ACCEPT dimension 13, 26 facets, two vertices at distance 14 > 13}
+}
+
+\smallskip
+\emph{Other checks.} For each $W$ the folder has a list of points that
+was computed as the vertex set of the polar of $W$. A third program,
+\texttt{verify\_polytope15.py} from~\cite{dimension14}, shares no code
+with the two above. It enumerates the facets of the convex hull of these
+points and measures the distance between the two facets that correspond to
+$u^*$ and $v^*$. It finds $\ThirteenVertices$ facets and distance
+$\ThirteenDistance$, and $\FourteenVertices$ facets and distance
+$\FourteenDistance$. For dimension 13 the folder also has the 26
+inequalities as a file. A program checks that this file describes $W$, and
+the vertex enumeration program \texttt{lrs}~\cite{lrs} finds
+$\ThirteenVertices$ vertices and no ray from it. With one wedge fewer, the same programs find a distance that equals the
+bound ($\ThirteenFewerDistance$ and $\FourteenFewerDistance$), as they
+must. Appendix~\ref{app:commands} lists all commands. The files are in the
+folder of this paper at \repourl.
+
+\section{Remarks}
+
+\begin{remark}[Where the points come from]
+A computer search found both point sets. The 19 points started from a
+5-dimensional prismatoid of width 6 with 19 vertices, of the kind
+in~\cite{dimension14}. The search moved its points so that both bases split
+into simplices, chose one simplex of each base as $S$ and $T$, and changed
+the hull step by step until no non-revisiting path was left. For 18 points
+the search first worked without coordinates. It looked for sign patterns,
+one sign for every six labels, that satisfy the three-term
+Grassmann--Pl\"ucker relations and allow no non-revisiting path. It started
+from an example with 19 labels, deleted two labels and added one. A
+numerical fit then gave coordinates for the facets of such a pattern, and
+rounding gave integers. In this fit the point $p_{17}$ arose as a copy of
+$p_0$ that was moved away. The two are still close: their largest
+coordinate difference is less than $\EighteenCloseA$ of the largest
+coordinate. For $p_1$ and $p_{12}$ this ratio is less than
+$\EighteenCloseB$. The checks are exact, so the theorem does not depend on
+any tolerance. We do not know if the 18 points can be moved far apart
+without a change of the facets.
+\end{remark}
+
+\begin{remark}[What is not claimed]
+The 18 points are not the vertices of a prismatoid, and we do not claim a
+5-dimensional prismatoid of width 6 with 18 vertices. We state the distance
+between two vertices of each polytope $W$, not the diameter. We claim
+nothing for 17 facets or for dimension 12. This edition has no proof in a
+proof assistant.
+\end{remark}
+
+\begin{remark}[Literature]\label{rem:literature}
+The literature searches of~\cite{dimension14}, of 26 and 28 November 2026,
+found no counterexample below dimension 19 in work by other authors. On
+3~December 2026 we searched arXiv again for ``Hirsch conjecture'' (48
+records) and for ``prismatoid'' (18 records). We read all titles and the
+abstracts of the seven records of 2026. None of these seven reports a
+counterexample to the Hirsch conjecture for polytopes. We did not search
+further for an earlier simple 5-polytope with 18 or 19 facets and two
+vertices without a non-revisiting path, and we make no claim of priority
+for parts~(1) and~(2). Earlier work may have been missed.
+\end{remark}
+
+\begin{table}[ht]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcrrrrr}
+\toprule
+$i$ & & \multicolumn{5}{c}{$p_i$} \\
+\midrule
+\input{tables/points18.tex}% the file ends with the closing rule
+\end{tabular}
+\smallskip
+\caption{The 18 integer points of Theorem~\ref{thm:thirteen}
+(\texttt{certs/zero18.json}). The second column says if the label is in
+$S$, in $T$ or in $E$.}\label{tab:points18}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{rcrrrrr}
+\toprule
+$i$ & & \multicolumn{5}{c}{$p_i$} \\
+\midrule
+\input{tables/points19.tex}% the file ends with the closing rule
+\end{tabular}
+\smallskip
+\caption{The 19 points of Theorem~\ref{thm:fourteen}
+(\texttt{certs/zero19.json}). Every coordinate is an exact decimal number
+with nine places.}\label{tab:points19}
+\end{table}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\appendix
+\section{Commands}\label{app:commands}
+
+Run the commands in the folder of this paper, which holds
+\texttt{certs/} and \texttt{verify/}. They need Python~3.10 or newer and
+nothing else; the last block also needs \texttt{lrs}. A command succeeds
+if it ends with exit code~0 and prints the lines shown. For a control, the
+exit code~1 is shown. Where a command prints more lines, we show the last
+ones.
+
+{\footnotesize\raggedright
+\input{tables/commands.tex}
+}
+
+\end{document}
